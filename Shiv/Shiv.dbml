@@ -1,0 +1,577 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="ShivTextile" Class="ShivDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=Akash\SQLEXPRESS;Initial Catalog=ShivTextile;Persist Security Info=True;User ID=sa" SettingsObjectName="Shiv.Properties.Settings" SettingsPropertyName="ShivTextileConnectionString1" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Unit" Member="Units">
+    <Type Name="Unit">
+      <Column Name="UnitId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UnitName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="UnitParentId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UnitValue" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="Status" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="Unit_Unit" Member="Units" ThisKey="UnitId" OtherKey="UnitParentId" Type="Unit" />
+      <Association Name="Unit_OfflineProduct" Member="OfflineProducts" ThisKey="UnitId" OtherKey="UnitId" Type="OfflineProduct" />
+      <Association Name="Unit_Product" Member="Products" ThisKey="UnitId" OtherKey="UnitId" Type="Product" />
+      <Association Name="Unit_Unit" Member="Unit1" ThisKey="UnitParentId" OtherKey="UnitId" Type="Unit" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Category" Member="Categories">
+    <Type Name="Category">
+      <Column Name="CategoryId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ItemType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CategoryName" Type="System.String" DbType="NVarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="Status" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="Category_OfflineProduct" Member="OfflineProducts" ThisKey="CategoryId" OtherKey="CategoryId" Type="OfflineProduct" />
+      <Association Name="Category_Product" Member="Products" ThisKey="CategoryId" OtherKey="CategoryId" Type="Product" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Customer" Member="Customers">
+    <Type Name="Customer">
+      <Column Name="CustomerId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CustomerName" Type="System.String" DbType="NVarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="MobileNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AlternateNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FullAddress" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="StateCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="GSTNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Status" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="Employee_Customer" Member="Employee" ThisKey="UpdatedBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DirectSell" Member="DirectSells">
+    <Type Name="DirectSell">
+      <Column Name="DirectSellId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CustomerName" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="InvoiceDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="InvoiceNo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="TotalAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="NetAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="RoundOff" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="GrandTotal" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="DuesAmount" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="TaxableAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="CGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="IGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="SellStatus" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="EmployeeId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="GstNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="DirectSell_DirectSellProduct" Member="DirectSellProducts" ThisKey="DirectSellId" OtherKey="DirectSellId" Type="DirectSellProduct" />
+      <Association Name="DirectSell_ReturnDirectSell" Member="ReturnDirectSells" ThisKey="DirectSellId" OtherKey="DirectSellId" Type="ReturnDirectSell" />
+      <Association Name="DirectSell_ReturnDirectSell1" Member="ReturnDirectSells1" ThisKey="DirectSellId" OtherKey="NewDirectSellId" Type="ReturnDirectSell" />
+      <Association Name="Employee_DirectSell" Member="Employee" ThisKey="CreatedBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Employee_DirectSell1" Member="Employee1" ThisKey="UpdatedBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Employee_DirectSell2" Member="Employee2" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DirectSellProduct" Member="DirectSellProducts">
+    <Type Name="DirectSellProduct">
+      <Column Name="DirectSellProductId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DirectSellId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProductName" Type="System.String" DbType="NVarChar(450) NOT NULL" CanBeNull="false" />
+      <Column Name="SellingPrice" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="Quantity" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountPercentage" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="BasicAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="TaxableAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GSTPercentage" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="CGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="IGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GrossAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SellingStatus" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="EmployeeId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="DirectSellProduct_ReturnDirectSell" Member="ReturnDirectSells" ThisKey="DirectSellProductId" OtherKey="DirectSellProductId" Type="ReturnDirectSell" />
+      <Association Name="DirectSell_DirectSellProduct" Member="DirectSell" ThisKey="DirectSellId" OtherKey="DirectSellId" Type="DirectSell" IsForeignKey="true" />
+      <Association Name="Employee_DirectSellProduct" Member="Employee" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Employee" Member="Employees">
+    <Type Name="Employee">
+      <Column Name="EmployeeId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UserName" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="EmployeeType" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="EmployeeCode" Type="System.String" DbType="NVarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="IsSuperAdmin" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="EmployeeName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="FullAddress" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="AlternateNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="JoinDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="EmployeePhoto" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="LoginPassword" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="Status" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ShopId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Employee_Customer" Member="Customers" ThisKey="EmployeeId" OtherKey="UpdatedBy" Type="Customer" />
+      <Association Name="Employee_DirectSell" Member="DirectSells" ThisKey="EmployeeId" OtherKey="CreatedBy" Type="DirectSell" />
+      <Association Name="Employee_DirectSell1" Member="DirectSells1" ThisKey="EmployeeId" OtherKey="UpdatedBy" Type="DirectSell" />
+      <Association Name="Employee_DirectSell2" Member="DirectSells2" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="DirectSell" />
+      <Association Name="Employee_DirectSellProduct" Member="DirectSellProducts" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="DirectSellProduct" />
+      <Association Name="Employee_GoodsReturn" Member="GoodsReturns" ThisKey="EmployeeId" OtherKey="GRBy" Type="GoodsReturn" />
+      <Association Name="Employee_GrSupplier" Member="GrSuppliers" ThisKey="EmployeeId" OtherKey="GrBy" Type="GrSupplier" />
+      <Association Name="Employee_OfflineProduct" Member="OfflineProducts" ThisKey="EmployeeId" OtherKey="UpdatedBy" Type="OfflineProduct" />
+      <Association Name="Employee_Product" Member="Products" ThisKey="EmployeeId" OtherKey="UpdatedBy" Type="Product" />
+      <Association Name="Employee_ProductStock" Member="ProductStocks" ThisKey="EmployeeId" OtherKey="UpdatedBy" Type="ProductStock" />
+      <Association Name="Employee_Purchase" Member="Purchases" ThisKey="EmployeeId" OtherKey="UpdatedBy" Type="Purchase" />
+      <Association Name="Employee_PurchaseCharge" Member="PurchaseCharges" ThisKey="EmployeeId" OtherKey="UpdatedBy" Type="PurchaseCharge" />
+      <Association Name="Employee_PurchaseProduct" Member="PurchaseProducts" ThisKey="EmployeeId" OtherKey="UpdatedBy" Type="PurchaseProduct" />
+      <Association Name="Employee_ReturnDirectSell" Member="ReturnDirectSells" ThisKey="EmployeeId" OtherKey="ReturnBy" Type="ReturnDirectSell" />
+      <Association Name="Employee_ReturnProduct" Member="ReturnProducts" ThisKey="EmployeeId" OtherKey="ReturnBy" Type="ReturnProduct" />
+      <Association Name="Employee_Sell" Member="Sells" ThisKey="EmployeeId" OtherKey="CreatedBy" Type="Sell" />
+      <Association Name="Employee_Sell1" Member="Sells1" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="Sell" />
+      <Association Name="Employee_Sell2" Member="Sells2" ThisKey="EmployeeId" OtherKey="UpdatedBy" Type="Sell" />
+      <Association Name="Employee_SellProduct" Member="SellProducts" ThisKey="EmployeeId" OtherKey="UpdatedBy" Type="SellProduct" />
+      <Association Name="Employee_SellProduct1" Member="SellProducts1" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="SellProduct" />
+      <Association Name="Shop_Employee" Member="Shop" ThisKey="ShopId" OtherKey="ShopId" Type="Shop" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.GoodsReturn" Member="GoodsReturns">
+    <Type Name="GoodsReturn">
+      <Column Name="GoodsReturnId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="GoodsReturnCode" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="InvoiceNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ProductId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProductName" Type="System.String" DbType="NVarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="MRP" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="Rate" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="DiscountPercentage" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="CostPrice" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="Quantity" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="UnitName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="GSTPercentage" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="TaxableAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="CGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="IGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GrossAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GRDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="GRBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SupplierId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SupplierName" Type="System.String" DbType="NVarChar(350)" CanBeNull="true" />
+      <Column Name="ProductStockId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="GoodsReturn_GrProductDetail" Member="GrProductDetails" ThisKey="GoodsReturnId" OtherKey="GoodsReturnId" Type="GrProductDetail" />
+      <Association Name="Employee_GoodsReturn" Member="Employee" ThisKey="GRBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Product_GoodsReturn" Member="Product" ThisKey="ProductId" OtherKey="ProductId" Type="Product" IsForeignKey="true" />
+      <Association Name="ProductStock_GoodsReturn" Member="ProductStock" ThisKey="ProductStockId" OtherKey="ProductStockId" Type="ProductStock" IsForeignKey="true" />
+      <Association Name="Supplier_GoodsReturn" Member="Supplier" ThisKey="SupplierId" OtherKey="SupplierId" Type="Supplier" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.GrProductDetail" Member="GrProductDetails">
+    <Type Name="GrProductDetail">
+      <Column Name="GrProductDetailId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="GrSupplierId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CategoryName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="ProductName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Rate" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="CostPrice" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="Quantity" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountPercentage" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="TaxableAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GstPercentage" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="SGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="CGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="IGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GrossAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GoodsReturnId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="GoodsReturn_GrProductDetail" Member="GoodsReturn" ThisKey="GoodsReturnId" OtherKey="GoodsReturnId" Type="GoodsReturn" IsForeignKey="true" />
+      <Association Name="GrSupplier_GrProductDetail" Member="GrSupplier" ThisKey="GrSupplierId" OtherKey="GrSupplierId" Type="GrSupplier" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.GrSupplier" Member="GrSuppliers">
+    <Type Name="GrSupplier">
+      <Column Name="GrSupplierId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SupplierId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="GrCode" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="GrDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="GrBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TotalQuantity" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="TotalTaxableAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="TotalGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="TotalAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Association Name="GrSupplier_GrProductDetail" Member="GrProductDetails" ThisKey="GrSupplierId" OtherKey="GrSupplierId" Type="GrProductDetail" />
+      <Association Name="Employee_GrSupplier" Member="Employee" ThisKey="GrBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Supplier_GrSupplier" Member="Supplier" ThisKey="SupplierId" OtherKey="SupplierId" Type="Supplier" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.GST" Member="GSTs">
+    <Type Name="GST">
+      <Column Name="GSTId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="GSTPercent" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="GSTValue" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Status" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Head" Member="Heads">
+    <Type Name="Head">
+      <Column Name="HeadId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="HeadName" Type="System.String" DbType="NVarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="Status" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Association Name="Head_PurchaseCharge" Member="PurchaseCharges" ThisKey="HeadId" OtherKey="HeadId" Type="PurchaseCharge" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LoginLog" Member="LoginLogs">
+    <Type Name="LoginLog">
+      <Column Name="LoginLogId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UserName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="LoginPassword" Type="System.String" DbType="NVarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="ClientBrowser" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="LoginDevice" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="IPAddress" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="ReferrerUrl" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="LoginResult" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="LoginTime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UserType" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="GoogleLocation" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="IMEINo" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OfflineProduct" Member="OfflineProducts">
+    <Type Name="OfflineProduct">
+      <Column Name="OfflineProductId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="OfflineProductName" Type="System.String" DbType="NVarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="UnitId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CategoryId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DesignNo" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="DiscountPercentage" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="HSNCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CompanyName" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="Status" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Category_OfflineProduct" Member="Category" ThisKey="CategoryId" OtherKey="CategoryId" Type="Category" IsForeignKey="true" />
+      <Association Name="Employee_OfflineProduct" Member="Employee" ThisKey="UpdatedBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Unit_OfflineProduct" Member="Unit" ThisKey="UnitId" OtherKey="UnitId" Type="Unit" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Product" Member="Products">
+    <Type Name="Product">
+      <Column Name="ProductId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProductName" Type="System.String" DbType="NVarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="UnitId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CategoryId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DesignNo" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="DiscountPercentage" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="HSNCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CompanyName" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="Status" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Product_GoodsReturn" Member="GoodsReturns" ThisKey="ProductId" OtherKey="ProductId" Type="GoodsReturn" />
+      <Association Name="Product_ProductStock" Member="ProductStocks" ThisKey="ProductId" OtherKey="ProductId" Type="ProductStock" />
+      <Association Name="Product_PurchaseProduct" Member="PurchaseProducts" ThisKey="ProductId" OtherKey="ProductId" Type="PurchaseProduct" />
+      <Association Name="Category_Product" Member="Category" ThisKey="CategoryId" OtherKey="CategoryId" Type="Category" IsForeignKey="true" />
+      <Association Name="Employee_Product" Member="Employee" ThisKey="UpdatedBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Unit_Product" Member="Unit" ThisKey="UnitId" OtherKey="UnitId" Type="Unit" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ProductStock" Member="ProductStocks">
+    <Type Name="ProductStock">
+      <Column Name="ProductStockId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProductId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="StockCode" Type="System.String" DbType="NVarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="MRP" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="CostPrice" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SellingPrice" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="Quantity" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SizeId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ShopId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="ProductStock_GoodsReturn" Member="GoodsReturns" ThisKey="ProductStockId" OtherKey="ProductStockId" Type="GoodsReturn" />
+      <Association Name="ProductStock_ProductStock" Member="ProductStock2" ThisKey="ProductStockId" OtherKey="ProductStockId" Type="ProductStock" Cardinality="One" />
+      <Association Name="ProductStock_PurchaseProduct" Member="PurchaseProducts" ThisKey="ProductStockId" OtherKey="ProductStockId" Type="PurchaseProduct" />
+      <Association Name="ProductStock_ReturnProduct" Member="ReturnProducts" ThisKey="ProductStockId" OtherKey="ProductStockId" Type="ReturnProduct" />
+      <Association Name="ProductStock_TransferToSVItem" Member="TransferToSVItems" ThisKey="ProductStockId" OtherKey="ProductStockId" Type="TransferToSVItem" />
+      <Association Name="Employee_ProductStock" Member="Employee" ThisKey="UpdatedBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Product_ProductStock" Member="Product" ThisKey="ProductId" OtherKey="ProductId" Type="Product" IsForeignKey="true" />
+      <Association Name="ProductStock_ProductStock" Member="ProductStock1" ThisKey="ProductStockId" OtherKey="ProductStockId" Type="ProductStock" IsForeignKey="true" />
+      <Association Name="Shop_ProductStock" Member="Shop" ThisKey="ShopId" OtherKey="ShopId" Type="Shop" IsForeignKey="true" />
+      <Association Name="Size_ProductStock" Member="Size" ThisKey="SizeId" OtherKey="SizeId" Type="Size" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Purchase" Member="Purchases">
+    <Type Name="Purchase">
+      <Column Name="PurchaseId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PartyType" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="InvoiceDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="InvoiceNo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="SupplierId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="TotalProductAmount" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="TotalCharges" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="TaxableAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="CGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="IGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="NetAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="RoundOff" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="GrandTotal" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PurchaseStatus" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="ShopId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Purchase_PurchaseCharge" Member="PurchaseCharges" ThisKey="PurchaseId" OtherKey="PurchaseId" Type="PurchaseCharge" />
+      <Association Name="Purchase_PurchaseProduct" Member="PurchaseProducts" ThisKey="PurchaseId" OtherKey="PurchaseId" Type="PurchaseProduct" />
+      <Association Name="Employee_Purchase" Member="Employee" ThisKey="UpdatedBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Shop_Purchase" Member="Shop" ThisKey="ShopId" OtherKey="ShopId" Type="Shop" IsForeignKey="true" />
+      <Association Name="Supplier_Purchase" Member="Supplier" ThisKey="SupplierId" OtherKey="SupplierId" Type="Supplier" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PurchaseCharge" Member="PurchaseCharges">
+    <Type Name="PurchaseCharge">
+      <Column Name="PurchaseChargeId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PurchaseId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="HeadId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TaxableAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GSTPercentage" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="CGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="IGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GrossAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Employee_PurchaseCharge" Member="Employee" ThisKey="UpdatedBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Head_PurchaseCharge" Member="Head" ThisKey="HeadId" OtherKey="HeadId" Type="Head" IsForeignKey="true" />
+      <Association Name="Purchase_PurchaseCharge" Member="Purchase" ThisKey="PurchaseId" OtherKey="PurchaseId" Type="Purchase" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PurchaseProduct" Member="PurchaseProducts">
+    <Type Name="PurchaseProduct">
+      <Column Name="PurchaseProductId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PurchaseId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProductStockId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProductId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="MRP" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SellingPrice" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="CostPrice" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="Quantity" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="BasicAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountPercentage" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="TaxableAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GSTPercentage" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="CGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="IGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GrossAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SizeId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Employee_PurchaseProduct" Member="Employee" ThisKey="UpdatedBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Product_PurchaseProduct" Member="Product" ThisKey="ProductId" OtherKey="ProductId" Type="Product" IsForeignKey="true" />
+      <Association Name="ProductStock_PurchaseProduct" Member="ProductStock" ThisKey="ProductStockId" OtherKey="ProductStockId" Type="ProductStock" IsForeignKey="true" />
+      <Association Name="Purchase_PurchaseProduct" Member="Purchase" ThisKey="PurchaseId" OtherKey="PurchaseId" Type="Purchase" IsForeignKey="true" />
+      <Association Name="Size_PurchaseProduct" Member="Size" ThisKey="SizeId" OtherKey="SizeId" Type="Size" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ReturnDirectSell" Member="ReturnDirectSells">
+    <Type Name="ReturnDirectSell">
+      <Column Name="ReturnDirectSellId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DirectSellId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DirectSellProductId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProductName" Type="System.String" DbType="NVarChar(450) NOT NULL" CanBeNull="false" />
+      <Column Name="SellingPrice" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="ReturnQuantity" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="SoldQuantity" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountPercentage" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="BasicAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="TaxableAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GSTPercentage" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="CGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="IGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GrossAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="ReturnDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ReturnBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NewDirectSellId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="DirectSell_ReturnDirectSell" Member="DirectSell" ThisKey="DirectSellId" OtherKey="DirectSellId" Type="DirectSell" IsForeignKey="true" />
+      <Association Name="DirectSell_ReturnDirectSell1" Member="DirectSell1" ThisKey="NewDirectSellId" OtherKey="DirectSellId" Type="DirectSell" IsForeignKey="true" />
+      <Association Name="DirectSellProduct_ReturnDirectSell" Member="DirectSellProduct" ThisKey="DirectSellProductId" OtherKey="DirectSellProductId" Type="DirectSellProduct" IsForeignKey="true" />
+      <Association Name="Employee_ReturnDirectSell" Member="Employee" ThisKey="ReturnBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ReturnProduct" Member="ReturnProducts">
+    <Type Name="ReturnProduct">
+      <Column Name="ReturnProductId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SellId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SellProductId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProductStockId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ReturnQuantity" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MRP" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SellingPrice" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SoldQuantity" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountPercentage" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="BasicAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="TaxableAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GSTPercentage" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="CGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="IGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GrossAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="ReturnDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ReturnBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NewSellId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Employee_ReturnProduct" Member="Employee" ThisKey="ReturnBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="ProductStock_ReturnProduct" Member="ProductStock" ThisKey="ProductStockId" OtherKey="ProductStockId" Type="ProductStock" IsForeignKey="true" />
+      <Association Name="Sell_ReturnProduct" Member="Sell" ThisKey="SellId" OtherKey="SellId" Type="Sell" IsForeignKey="true" />
+      <Association Name="Sell_ReturnProduct1" Member="Sell1" ThisKey="NewSellId" OtherKey="SellId" Type="Sell" IsForeignKey="true" />
+      <Association Name="SellProduct_ReturnProduct" Member="SellProduct" ThisKey="SellProductId" OtherKey="SellProductId" Type="SellProduct" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Sell" Member="Sells">
+    <Type Name="Sell">
+      <Column Name="SellId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CustomerName" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="InvoiceDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="InvoiceNo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="TotalAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="NetAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="RoundOff" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="GrandTotal" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="DuesAmount" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="TaxableAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="CGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="IGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="SellStatus" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="EmployeeId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Sell_ReturnProduct" Member="ReturnProducts" ThisKey="SellId" OtherKey="SellId" Type="ReturnProduct" />
+      <Association Name="Sell_ReturnProduct1" Member="ReturnProducts1" ThisKey="SellId" OtherKey="NewSellId" Type="ReturnProduct" />
+      <Association Name="Sell_SellProduct" Member="SellProducts" ThisKey="SellId" OtherKey="SellId" Type="SellProduct" />
+      <Association Name="Employee_Sell" Member="Employee" ThisKey="CreatedBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Employee_Sell1" Member="Employee1" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Employee_Sell2" Member="Employee2" ThisKey="UpdatedBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SellProduct" Member="SellProducts">
+    <Type Name="SellProduct">
+      <Column Name="SellProductId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SellId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProductStockId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="MRP" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SellingPrice" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="Quantity" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountPercentage" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="DiscountAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="BasicAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="TaxableAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GSTPercentage" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="CGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="SGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="IGSTAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="GrossAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SellingStatus" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ShopId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="EmployeeId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="SellProduct_ReturnProduct" Member="ReturnProducts" ThisKey="SellProductId" OtherKey="SellProductId" Type="ReturnProduct" />
+      <Association Name="SellProduct_SellProduct" Member="SellProduct2" ThisKey="SellProductId" OtherKey="SellProductId" Type="SellProduct" Cardinality="One" />
+      <Association Name="Employee_SellProduct" Member="Employee" ThisKey="UpdatedBy" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Employee_SellProduct1" Member="Employee1" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Sell_SellProduct" Member="Sell" ThisKey="SellId" OtherKey="SellId" Type="Sell" IsForeignKey="true" />
+      <Association Name="SellProduct_SellProduct" Member="SellProduct1" ThisKey="SellProductId" OtherKey="SellProductId" Type="SellProduct" IsForeignKey="true" />
+      <Association Name="Shop_SellProduct" Member="Shop" ThisKey="ShopId" OtherKey="ShopId" Type="Shop" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Shop" Member="Shops">
+    <Type Name="Shop">
+      <Column Name="ShopId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ShopName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Address" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="Status" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="ContactNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="GstIN" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Shop_Employee" Member="Employees" ThisKey="ShopId" OtherKey="ShopId" Type="Employee" />
+      <Association Name="Shop_ProductStock" Member="ProductStocks" ThisKey="ShopId" OtherKey="ShopId" Type="ProductStock" />
+      <Association Name="Shop_Purchase" Member="Purchases" ThisKey="ShopId" OtherKey="ShopId" Type="Purchase" />
+      <Association Name="Shop_SellProduct" Member="SellProducts" ThisKey="ShopId" OtherKey="ShopId" Type="SellProduct" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Size" Member="Sizes">
+    <Type Name="Size">
+      <Column Name="SizeId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SizeName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Status" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="Size_ProductStock" Member="ProductStocks" ThisKey="SizeId" OtherKey="SizeId" Type="ProductStock" />
+      <Association Name="Size_PurchaseProduct" Member="PurchaseProducts" ThisKey="SizeId" OtherKey="SizeId" Type="PurchaseProduct" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Supplier" Member="Suppliers">
+    <Type Name="Supplier">
+      <Column Name="SupplierId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CompanyName" Type="System.String" DbType="NVarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="ContactPersonName" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="GSTNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="StateCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.String" DbType="NVarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="FullAddress" Type="System.String" DbType="NVarChar(350)" CanBeNull="true" />
+      <Column Name="Status" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="Supplier_GoodsReturn" Member="GoodsReturns" ThisKey="SupplierId" OtherKey="SupplierId" Type="GoodsReturn" />
+      <Association Name="Supplier_GrSupplier" Member="GrSuppliers" ThisKey="SupplierId" OtherKey="SupplierId" Type="GrSupplier" />
+      <Association Name="Supplier_Purchase" Member="Purchases" ThisKey="SupplierId" OtherKey="SupplierId" Type="Purchase" />
+      <Association Name="Supplier_SupplierPayment" Member="SupplierPayments" ThisKey="SupplierId" OtherKey="SupplierId" Type="SupplierPayment" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SupplierPayment" Member="SupplierPayments">
+    <Type Name="SupplierPayment">
+      <Column Name="SupplierPaymentId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SupplierId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PaymentDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="TotalAmount" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="PaymentMode" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TransactionDetail" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="NVarChar(350)" CanBeNull="true" />
+      <Column Name="Status" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Supplier_SupplierPayment" Member="Supplier" ThisKey="SupplierId" OtherKey="SupplierId" Type="Supplier" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TransferToSV" Member="TransferToSVs">
+    <Type Name="TransferToSV">
+      <Column Name="TransferId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TransferCode" Type="System.String" DbType="NVarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="TransferDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="Reasons" Type="System.String" DbType="NVarChar(350)" CanBeNull="true" />
+      <Column Name="TransferBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="EmployeeId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="TransferToSV_TransferToSVItem" Member="TransferToSVItems" ThisKey="TransferId" OtherKey="TransferId" Type="TransferToSVItem" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TransferToSVItem" Member="TransferToSVItems">
+    <Type Name="TransferToSVItem">
+      <Column Name="TransferItemId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TransferId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProductStockId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Quantity" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Association Name="ProductStock_TransferToSVItem" Member="ProductStock" ThisKey="ProductStockId" OtherKey="ProductStockId" Type="ProductStock" IsForeignKey="true" />
+      <Association Name="TransferToSV_TransferToSVItem" Member="TransferToSV" ThisKey="TransferId" OtherKey="TransferId" Type="TransferToSV" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>

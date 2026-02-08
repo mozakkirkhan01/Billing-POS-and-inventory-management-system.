@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
+using System.Web.Http.Cors;
 
 namespace ShivTextile
 {
@@ -19,6 +20,13 @@ namespace ShivTextile
                 routeTemplate: "api/{controller}/{id}",
                 defaults: new { id = RouteParameter.Optional }
             );
+
+            EnableCorsAttribute enableCorsAttribute = new EnableCorsAttribute("*", "*", "*");
+           // EnableCorsAttribute enableCorsAttribute = new EnableCorsAttribute(origins: "http://shivtextile.aayushmanhos.com/,https://shivtextile.aayushmanhos.com/", headers: "*", methods: "*");
+            config.EnableCors(enableCorsAttribute);
+
+            var appXmlType = config.Formatters.XmlFormatter.SupportedMediaTypes.FirstOrDefault(t => t.MediaType == "application/xml");
+            config.Formatters.XmlFormatter.SupportedMediaTypes.Remove(appXmlType);
         }
     }
 }

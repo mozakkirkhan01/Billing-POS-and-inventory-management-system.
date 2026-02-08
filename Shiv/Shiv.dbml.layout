@@ -1,0 +1,580 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 20, 49" name="Shiv">
+  <DataContextMoniker Name="/ShivDataContext" />
+  <nestedChildShapes>
+    <classShape Id="9ca853f1-0e84-4c2a-919b-92a8fbd17b2d" absoluteBounds="6.5, 15.125, 2, 1.9631982421875005">
+      <DataClassMoniker Name="/ShivDataContext/Unit" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ead85930-4d47-4e23-9b9f-114b120b6647" absoluteBounds="6.515, 15.585, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="79c81a1f-187b-4478-bf02-db1bdcb0faef" absoluteBounds="6.5, 18.625, 2, 1.7708968098958309">
+      <DataClassMoniker Name="/ShivDataContext/Category" />
+      <nestedChildShapes>
+        <elementListCompartment Id="10eaa07d-8d11-447d-9824-ce0d98ead2d7" absoluteBounds="6.515, 19.085, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6e8704d2-f645-4110-a28d-c9bea93dc369" absoluteBounds="6.25, 22, 2, 2.9247054036458309">
+      <DataClassMoniker Name="/ShivDataContext/Customer" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5103cdca-e7bc-466b-8468-0be8a29a58d9" absoluteBounds="6.265, 22.46, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="49537179-903a-4c77-8c8c-fb7a85f1fede" absoluteBounds="6.25, 43.75, 2, 5.0400211588541595">
+      <DataClassMoniker Name="/ShivDataContext/DirectSell" />
+      <nestedChildShapes>
+        <elementListCompartment Id="37204d23-4029-4691-9a98-1171caafe9b2" absoluteBounds="6.265, 44.21, 1.9700000000000002, 4.4800211588541661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e371b222-e0c6-4ae0-ab59-c0bd4ed0ec19" absoluteBounds="12, 34.25, 2, 4.2708154296875023">
+      <DataClassMoniker Name="/ShivDataContext/DirectSellProduct" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0d08a099-8950-4e45-8eed-9c27eff2fbba" absoluteBounds="12.015, 34.71, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" absoluteBounds="3.5, 24, 2, 3.6939111328125023">
+      <DataClassMoniker Name="/ShivDataContext/Employee" />
+      <nestedChildShapes>
+        <elementListCompartment Id="309808b6-cb0e-4302-941f-aad624475f85" absoluteBounds="3.515, 24.46, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="92ebddfc-2b0b-4387-b1c9-f87a4c22874a" absoluteBounds="12, 21.5, 2, 5.0400211588541666">
+      <DataClassMoniker Name="/ShivDataContext/GoodsReturn" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5d09b7dd-613b-4144-8892-7babb89bdfdb" absoluteBounds="12.015, 21.96, 1.9700000000000002, 4.4800211588541661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8d670d4b-96db-4c9f-9ce4-daa87f3a823a" absoluteBounds="14.75, 26.375, 2, 3.6939111328125023">
+      <DataClassMoniker Name="/ShivDataContext/GrProductDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9f7c3503-d112-414b-a739-bd81383335d1" absoluteBounds="14.765, 26.835, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="980c05ee-88b2-4666-8efb-f676b3d40ebc" absoluteBounds="6.25, 26.5, 2, 2.5401025390625023">
+      <DataClassMoniker Name="/ShivDataContext/GrSupplier" />
+      <nestedChildShapes>
+        <elementListCompartment Id="91d7311b-2ec6-4069-a281-feac69e372bf" absoluteBounds="6.265, 26.96, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a6d1b9d8-e942-44d7-af27-0a485088e831" absoluteBounds="0.75, 0.75, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/ShivDataContext/GST" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8b56721d-84e1-413b-9628-4782e6d23062" absoluteBounds="0.765, 1.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="13c64fb5-7dfe-45ef-a01a-ef547320fafb" absoluteBounds="9.25, 17.75, 2, 1.3862939453125023">
+      <DataClassMoniker Name="/ShivDataContext/Head" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4154b3ff-d0bb-456f-acc6-d138530e5071" absoluteBounds="9.265, 18.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="dd4965b6-9418-499d-9ef4-cdea6f906b5d" absoluteBounds="3.75, 0.75, 2, 3.3093082682291666">
+      <DataClassMoniker Name="/ShivDataContext/LoginLog" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8d660ddf-55ce-4d21-a5ca-a4e2da2ee2ca" absoluteBounds="3.765, 1.21, 1.9700000000000002, 2.7493082682291665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="be41507d-5f7a-40f1-87b8-f3dc7c7d041c" absoluteBounds="9.25, 24.375, 2, 2.9247054036458309">
+      <DataClassMoniker Name="/ShivDataContext/OfflineProduct" />
+      <nestedChildShapes>
+        <elementListCompartment Id="232edeb1-6f5b-4890-aab1-1b62426db017" absoluteBounds="9.265, 24.835, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e976b935-1a94-4c57-91d4-919224bd3792" absoluteBounds="9.25, 20.375, 2, 2.9247054036458309">
+      <DataClassMoniker Name="/ShivDataContext/Product" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6187ed96-b5c1-4c32-89b2-4939639e4bbc" absoluteBounds="9.265, 20.835, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="58a6ce08-bb99-4340-8f4f-61398d139dad" absoluteBounds="15, 22.5, 2, 2.9247054036458309">
+      <DataClassMoniker Name="/ShivDataContext/ProductStock" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ad2f2aaf-3e71-4d0b-bb55-5cf9f6698414" absoluteBounds="15.015, 22.96, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7c0a300f-e467-4124-8cb0-d5af3c51d329" absoluteBounds="9.25, 28.625, 2, 4.4631168619791666">
+      <DataClassMoniker Name="/ShivDataContext/Purchase" />
+      <nestedChildShapes>
+        <elementListCompartment Id="26780c75-ec40-43ca-b554-ffc4c3d4b39c" absoluteBounds="9.265, 29.085, 1.9700000000000002, 3.903116861979167" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1eaee85b-e1d1-41b4-a47f-4957c39e42f3" absoluteBounds="12, 28, 2, 2.9247054036458309">
+      <DataClassMoniker Name="/ShivDataContext/PurchaseCharge" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3225eb80-5a1e-45c1-a4a9-a57b6d06c716" absoluteBounds="12.015, 28.46, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c99be5c1-4703-47a3-914a-57c143c7c94d" absoluteBounds="17.75, 26.375, 2, 4.6554182942708309">
+      <DataClassMoniker Name="/ShivDataContext/PurchaseProduct" />
+      <nestedChildShapes>
+        <elementListCompartment Id="204eaf78-dca0-4d0c-875e-bb1c8ea900d5" absoluteBounds="17.765, 26.835, 1.9700000000000002, 4.095418294270833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6d260236-2356-4705-bb13-839c678ebd2e" absoluteBounds="14.75, 34.125, 2, 4.4631168619791595">
+      <DataClassMoniker Name="/ShivDataContext/ReturnDirectSell" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a9deb35d-f03a-4bc1-b5be-84adffa8b8e8" absoluteBounds="14.765, 34.585, 1.9700000000000002, 3.903116861979167" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="224e8eab-6836-40d8-9bea-2a0328271ac8" absoluteBounds="17.75, 32.5, 2, 4.6554182942708309">
+      <DataClassMoniker Name="/ShivDataContext/ReturnProduct" />
+      <nestedChildShapes>
+        <elementListCompartment Id="56afa489-91ed-42fc-933d-e8029f4f830a" absoluteBounds="17.765, 32.96, 1.9700000000000002, 4.095418294270833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="fdc2aade-6594-49df-83d2-93a462a5bc58" absoluteBounds="6.25, 38.125, 2, 4.8477197265625023">
+      <DataClassMoniker Name="/ShivDataContext/Sell" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c9fed53f-ec02-4fd5-92f8-d007ba764ea8" absoluteBounds="6.265, 38.585, 1.9700000000000002, 4.2877197265625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8f5b6538-dc78-46bc-8574-d9f5beb7cd3d" absoluteBounds="9, 34.125, 2, 4.6554182942708309">
+      <DataClassMoniker Name="/ShivDataContext/SellProduct" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d664f1dd-e0c6-457e-8f2a-a73226f12766" absoluteBounds="9.015, 34.585, 1.9700000000000002, 4.095418294270833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a0afcf1f-6bc7-4375-b4d6-6ceee74e4c36" absoluteBounds="0.75, 24.875, 2, 1.9631982421875023">
+      <DataClassMoniker Name="/ShivDataContext/Shop" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9ecde2c5-7b17-4faa-87fc-c8dba1941fc8" absoluteBounds="0.765, 25.335, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="fb31e516-53d0-4a23-b9d3-dd5377c48818" absoluteBounds="12.25, 18.25, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/ShivDataContext/Size" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a5c81d06-3047-4610-a4ab-c8c1357f62e0" absoluteBounds="12.265, 18.71, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="40f0b8ff-ced0-4890-954e-73f2721d3218" absoluteBounds="6.5, 30.5, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/ShivDataContext/Supplier" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bb30d05d-7966-4728-89cf-e749d59df1ed" absoluteBounds="6.515, 30.96, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="cd037faa-87e6-457b-978b-62553cbc18fe" absoluteBounds="9.25, 39.625, 2, 2.3478011067708309">
+      <DataClassMoniker Name="/ShivDataContext/SupplierPayment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="00ca58c8-0c64-4c6f-a904-83f62d370fed" absoluteBounds="9.265, 40.085, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="94a38da2-a167-46e1-82af-a1b848f2e0d2" absoluteBounds="15, 18.875, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/ShivDataContext/TransferToSV" />
+      <nestedChildShapes>
+        <elementListCompartment Id="68b958e0-c905-4c3f-9b00-cfe8986e86af" absoluteBounds="15.015, 19.335, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ee54aba4-2b08-48d1-a17f-82e0f68ba596" absoluteBounds="17.75, 23.25, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/ShivDataContext/TransferToSVItem" />
+      <nestedChildShapes>
+        <elementListCompartment Id="49217601-2c7f-4bd3-8ea6-6f59673057c1" absoluteBounds="17.765, 23.71, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(7.20863627929687 : 17.0881982421875); (7.20863627929687 : 17.3381982421875); (7.80523818359375 : 17.3381982421875); (7.80523818359375 : 17.0881982421875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ShivDataContext/Unit/Unit_Unit" />
+      <nodes>
+        <classShapeMoniker Id="9ca853f1-0e84-4c2a-919b-92a8fbd17b2d" />
+        <classShapeMoniker Id="9ca853f1-0e84-4c2a-919b-92a8fbd17b2d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 46.2700105794271); (13 : 46.2700105794271); (13 : 38.5208154296875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/DirectSell/DirectSell_DirectSellProduct" />
+      <nodes>
+        <classShapeMoniker Id="49537179-903a-4c77-8c8c-fb7a85f1fede" />
+        <classShapeMoniker Id="e371b222-e0c6-4ae0-ab59-c0bd4ed0ec19" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 24.4623527018229); (5.91666666666667 : 24.4623527018229 : JumpStart); (6.08333333333333 : 24.4623527018229 : JumpEnd); (6.25 : 24.4623527018229)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_Customer" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="6e8704d2-f645-4110-a28d-c9bea93dc369" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.5 : 27.6939111328125); (4.5 : 46.2700105794271); (6.25 : 46.2700105794271)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_DirectSell" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="49537179-903a-4c77-8c8c-fb7a85f1fede" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.0312525 : 27.6939111328125); (5.0312525 : 44.9787527897135); (6.25 : 44.9787527897135)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_DirectSell1" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="49537179-903a-4c77-8c8c-fb7a85f1fede" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.9687475 : 27.6939111328125); (3.9687475 : 47.5612683691406); (6.25 : 47.5612683691406)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_DirectSell2" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="49537179-903a-4c77-8c8c-fb7a85f1fede" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 25.7123527018229); (8.32291666666667 : 25.7123527018229 : JumpStart); (8.48958333333333 : 25.7123527018229 : JumpEnd); (8.54166666666667 : 25.7123527018229 : JumpStart); (8.95833333333333 : 25.7123527018229 : JumpEnd); (9 : 25.7123527018229); (9 : 33.875); (13 : 33.875); (13 : 34.25)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_DirectSellProduct" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="e371b222-e0c6-4ae0-ab59-c0bd4ed0ec19" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 25.3185265527344); (8.32291666666667 : 25.3185265527344 : JumpStart); (8.48958333333333 : 25.3185265527344 : JumpEnd); (8.54166666666667 : 25.3185265527344 : JumpStart); (8.70833333333333 : 25.3185265527344 : JumpEnd); (8.75 : 25.3185265527344); (8.75 : 27.5497054036458); (8.79166666666667 : 27.5497054036458 : JumpStart); (9.08333333333333 : 27.5497054036458 : JumpEnd); (11.5416666666667 : 27.5497054036458 : JumpStart); (11.7083333333333 : 27.5497054036458 : JumpEnd); (13 : 27.5497054036458); (13 : 26.5400211588542)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_GoodsReturn" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="92ebddfc-2b0b-4387-b1c9-f87a4c22874a" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(14 : 21.96875); (14.2916666666667 : 21.96875 : JumpStart); (14.4583333333333 : 21.96875 : JumpEnd); (14.5729166666667 : 21.96875 : JumpStart); (14.8333333333333 : 21.96875 : JumpEnd); (14.84375 : 21.96875); (14.84375 : 26.375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/GoodsReturn/GoodsReturn_GrProductDetail" />
+      <nodes>
+        <classShapeMoniker Id="92ebddfc-2b0b-4387-b1c9-f87a4c22874a" />
+        <classShapeMoniker Id="8d670d4b-96db-4c9f-9ce4-daa87f3a823a" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 27.8061027018229); (8.85416666666667 : 27.8061027018229 : JumpStart); (9.08333333333333 : 27.8061027018229 : JumpEnd); (11.5416666666667 : 27.8061027018229 : JumpStart); (11.7083333333333 : 27.8061027018229 : JumpEnd); (12.4166671666667 : 27.8061027018229 : JumpStart); (12.5833338333333 : 27.8061027018229 : JumpEnd); (14.75 : 27.8061027018229)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/GrSupplier/GrSupplier_GrProductDetail" />
+      <nodes>
+        <classShapeMoniker Id="980c05ee-88b2-4666-8efb-f676b3d40ebc" />
+        <classShapeMoniker Id="8d670d4b-96db-4c9f-9ce4-daa87f3a823a" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 27.0969555664063); (6.25 : 27.0969555664063)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_GrSupplier" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="980c05ee-88b2-4666-8efb-f676b3d40ebc" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.40625 : 20.3958968098958); (8.40625 : 26.0749263509115); (8.54166666666667 : 26.0749263509115 : JumpStart); (9.08333333333333 : 26.0749263509115 : JumpEnd); (9.25 : 26.0749263509115)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Category/Category_OfflineProduct" />
+      <nodes>
+        <classShapeMoniker Id="79c81a1f-187b-4478-bf02-db1bdcb0faef" />
+        <classShapeMoniker Id="be41507d-5f7a-40f1-87b8-f3dc7c7d041c" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 26.3187131754557); (8.54166666666667 : 26.3187131754557 : JumpStart); (9.08333333333333 : 26.3187131754557 : JumpEnd); (9.25 : 26.3187131754557)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_OfflineProduct" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="be41507d-5f7a-40f1-87b8-f3dc7c7d041c" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.4682867976262 : 17.0881982421875); (8.875 : 17.4949114445613); (8.875 : 25.0436768509115); (8.91666666666667 : 25.0436768509115 : JumpStart); (9.20833333333333 : 25.0436768509115 : JumpEnd); (9.25 : 25.0436768509115)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Unit/Unit_OfflineProduct" />
+      <nodes>
+        <classShapeMoniker Id="9ca853f1-0e84-4c2a-919b-92a8fbd17b2d" />
+        <classShapeMoniker Id="be41507d-5f7a-40f1-87b8-f3dc7c7d041c" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.25 : 22.3998527018229); (11.4166666666667 : 22.3998527018229 : JumpStart); (11.7083333333333 : 22.3998527018229 : JumpEnd); (11.7916666666667 : 22.3998527018229 : JumpStart); (11.9583333333333 : 22.3998527018229 : JumpEnd); (12 : 22.3998527018229)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Product/Product_GoodsReturn" />
+      <nodes>
+        <classShapeMoniker Id="e976b935-1a94-4c57-91d4-919224bd3792" />
+        <classShapeMoniker Id="92ebddfc-2b0b-4387-b1c9-f87a4c22874a" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.4375025 : 20.3958968098958); (8.4375025 : 21.1979509049479); (8.79166666666667 : 21.1979509049479 : JumpStart); (8.95833333333333 : 21.1979509049479 : JumpEnd); (8.97916666666667 : 21.1979509049479 : JumpStart); (9.14583333333333 : 21.1979509049479 : JumpEnd); (9.25 : 21.1979509049479)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Category/Category_Product" />
+      <nodes>
+        <classShapeMoniker Id="79c81a1f-187b-4478-bf02-db1bdcb0faef" />
+        <classShapeMoniker Id="e976b935-1a94-4c57-91d4-919224bd3792" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.5 : 24); (4.5 : 20.7969213574219); (8.32291666666667 : 20.7969213574219 : JumpStart); (8.52083583333333 : 20.7969213574219 : JumpEnd); (8.79166666666667 : 20.7969213574219 : JumpStart); (8.95833333333333 : 20.7969213574219 : JumpEnd); (8.97916666666667 : 20.7969213574219 : JumpStart); (9.14583333333333 : 20.7969213574219 : JumpEnd); (9.25 : 20.7969213574219)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_Product" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="e976b935-1a94-4c57-91d4-919224bd3792" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 16.9930576350661); (9.0625 : 17.5555576350661); (9.0625 : 22.2800801542969); (9.25 : 22.2800801542969)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Unit/Unit_Product" />
+      <nodes>
+        <classShapeMoniker Id="9ca853f1-0e84-4c2a-919b-92a8fbd17b2d" />
+        <classShapeMoniker Id="e976b935-1a94-4c57-91d4-919224bd3792" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(15 : 23.9623527018229); (14.9270833333333 : 23.9623527018229 : JumpStart); (14.6666666666667 : 23.9623527018229 : JumpEnd); (14.4583333333333 : 23.9623527018229 : JumpStart); (14.2916666666667 : 23.9623527018229 : JumpEnd); (14 : 23.9623527018229)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/ProductStock/ProductStock_GoodsReturn" />
+      <nodes>
+        <classShapeMoniker Id="58a6ce08-bb99-4340-8f4f-61398d139dad" />
+        <classShapeMoniker Id="92ebddfc-2b0b-4387-b1c9-f87a4c22874a" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 25.9248920263672); (8.32291666666667 : 25.9248920263672 : JumpStart); (8.48958333333333 : 25.9248920263672 : JumpEnd); (8.54166666666667 : 25.9248920263672 : JumpStart); (9.08333333333333 : 25.9248920263672 : JumpEnd); (9.125 : 25.9248920263672); (9.125 : 24.125); (11.5416666666667 : 24.125 : JumpStart); (11.7083333333333 : 24.125 : JumpEnd); (11.75 : 24.125); (11.75 : 26.7900211588542); (11.7916666666667 : 26.7900211588542 : JumpStart); (11.9583333333333 : 26.7900211588542 : JumpEnd); (12.9166666666667 : 26.7900211588542 : JumpStart); (13.0833333333333 : 26.7900211588542 : JumpEnd); (14.1666666666667 : 26.7900211588542 : JumpStart); (14.3333333333333 : 26.7900211588542 : JumpEnd); (14.5 : 26.7900211588542); (14.5 : 26.125); (14.7604166666667 : 26.125 : JumpStart); (14.9270833333333 : 26.125 : JumpEnd); (16 : 26.125); (16 : 25.4247054036458)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_ProductStock" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="58a6ce08-bb99-4340-8f4f-61398d139dad" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.25 : 21.3561743509115); (11.4166666666667 : 21.3561743509115 : JumpStart); (11.7083333333333 : 21.3561743509115 : JumpEnd); (11.75 : 21.3561743509115); (11.75 : 21.2804996744792); (14.2916666666667 : 21.2804996744792 : JumpStart); (14.4583333333333 : 21.2804996744792 : JumpEnd); (14.5729166666667 : 21.2804996744792 : JumpStart); (14.8333333333333 : 21.2804996744792 : JumpEnd); (16 : 21.2804996744792); (16 : 22.5)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Product/Product_ProductStock" />
+      <nodes>
+        <classShapeMoniker Id="e976b935-1a94-4c57-91d4-919224bd3792" />
+        <classShapeMoniker Id="58a6ce08-bb99-4340-8f4f-61398d139dad" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(17 : 23.5222079827724); (17.25 : 23.5222079827724); (17.25 : 24.4234566932091); (17 : 24.4234566932091)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ShivDataContext/ProductStock/ProductStock_ProductStock" />
+      <nodes>
+        <classShapeMoniker Id="58a6ce08-bb99-4340-8f4f-61398d139dad" />
+        <classShapeMoniker Id="58a6ce08-bb99-4340-8f4f-61398d139dad" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.29687875 : 27.6939111328125); (5.29687875 : 29.7700512695313); (5.34635854166667 : 29.7700512695313 : JumpStart); (5.51302520833333 : 29.7700512695313 : JumpEnd); (5.79166666666667 : 29.7700512695313 : JumpStart); (5.95833333333333 : 29.7700512695313 : JumpEnd); (7.29166666666667 : 29.7700512695313 : JumpStart); (7.45833333333333 : 29.7700512695313 : JumpEnd); (8.85416666666667 : 29.7700512695313 : JumpStart); (9.08333333333333 : 29.7700512695313 : JumpEnd); (9.25 : 29.7700512695313)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_Purchase" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="7c0a300f-e467-4124-8cb0-d5af3c51d329" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 25.5154396272786); (8.32291666666667 : 25.5154396272786 : JumpStart); (8.48958333333333 : 25.5154396272786 : JumpEnd); (8.54166666666667 : 25.5154396272786 : JumpStart); (8.83333333333333 : 25.5154396272786 : JumpEnd); (8.875 : 25.5154396272786); (8.875 : 27.6747054036458); (8.91666666666667 : 27.6747054036458 : JumpStart); (9.08333333333333 : 27.6747054036458 : JumpEnd); (11.5416666666667 : 27.6747054036458 : JumpStart); (11.7083333333333 : 27.6747054036458 : JumpEnd); (12.5000005 : 27.6747054036458); (12.5000005 : 28)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_PurchaseCharge" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="1eaee85b-e1d1-41b4-a47f-4957c39e42f3" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.25 : 19.1362939453125); (11.625 : 19.5112939453125); (11.625 : 29.4623527018229); (12 : 29.4623527018229)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Head/Head_PurchaseCharge" />
+      <nodes>
+        <classShapeMoniker Id="13c64fb5-7dfe-45ef-a01a-ef547320fafb" />
+        <classShapeMoniker Id="1eaee85b-e1d1-41b4-a47f-4957c39e42f3" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.25 : 30.2560290527344); (12 : 30.2560290527344)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Purchase/Purchase_PurchaseCharge" />
+      <nodes>
+        <classShapeMoniker Id="7c0a300f-e467-4124-8cb0-d5af3c51d329" />
+        <classShapeMoniker Id="1eaee85b-e1d1-41b4-a47f-4957c39e42f3" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 25.1498492018229); (5.91666666666667 : 25.1498492018229 : JumpStart); (6.08333333333333 : 25.1498492018229 : JumpEnd); (8.32291666666667 : 25.1498492018229 : JumpStart); (8.48958333333333 : 25.1498492018229 : JumpEnd); (8.625 : 25.1498492018229); (8.625 : 27.4247054036458); (8.66666666666667 : 27.4247054036458 : JumpStart); (9.08333333333333 : 27.4247054036458 : JumpEnd); (11.5416666666667 : 27.4247054036458 : JumpStart); (11.7083333333333 : 27.4247054036458 : JumpEnd); (12.9166666666667 : 27.4247054036458 : JumpStart); (13.0833333333333 : 27.4247054036458 : JumpEnd); (14.25 : 27.4247054036458); (14.25 : 25.875); (14.6666666666667 : 25.875 : JumpStart); (14.9270833333333 : 25.875 : JumpEnd); (15.9166666666667 : 25.875 : JumpStart); (16.0833333333333 : 25.875 : JumpEnd); (16.8229166666667 : 25.875 : JumpStart); (17.0208358333333 : 25.875 : JumpEnd); (18.75 : 25.875); (18.75 : 26.375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_PurchaseProduct" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="c99be5c1-4703-47a3-914a-57c143c7c94d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.25 : 21.8780135263672); (11.4166666666667 : 21.8780135263672 : JumpStart); (11.7083333333333 : 21.8780135263672 : JumpEnd); (11.875 : 21.8780135263672); (11.875 : 27.0400211588542); (12.9166666666667 : 27.0400211588542 : JumpStart); (13.0833333333333 : 27.0400211588542 : JumpEnd); (14.1666666666667 : 27.0400211588542 : JumpStart); (14.3333333333333 : 27.0400211588542 : JumpEnd); (14.625 : 27.0400211588542); (14.625 : 26.25); (14.7604166666667 : 26.25 : JumpStart); (14.9270833333333 : 26.25 : JumpEnd); (16.8229166666667 : 26.25 : JumpStart); (17.0208358333333 : 26.25 : JumpEnd); (17.5416666666667 : 26.25 : JumpStart); (17.7083333333333 : 26.25 : JumpEnd); (18.218748 : 26.25); (18.218748 : 26.375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Product/Product_PurchaseProduct" />
+      <nodes>
+        <classShapeMoniker Id="e976b935-1a94-4c57-91d4-919224bd3792" />
+        <classShapeMoniker Id="c99be5c1-4703-47a3-914a-57c143c7c94d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(16.90625 : 25.4247054036458); (16.90625 : 30.5809147135417); (17.75 : 30.5809147135417)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/ProductStock/ProductStock_PurchaseProduct" />
+      <nodes>
+        <classShapeMoniker Id="58a6ce08-bb99-4340-8f4f-61398d139dad" />
+        <classShapeMoniker Id="c99be5c1-4703-47a3-914a-57c143c7c94d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.25 : 31.0088118489583); (16.8541691666667 : 31.0088118489583 : JumpStart); (17.0208358333333 : 31.0088118489583 : JumpEnd); (17.75 : 31.0088118489583)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Purchase/Purchase_PurchaseProduct" />
+      <nodes>
+        <classShapeMoniker Id="7c0a300f-e467-4124-8cb0-d5af3c51d329" />
+        <classShapeMoniker Id="c99be5c1-4703-47a3-914a-57c143c7c94d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 44.9787527897135); (12.9166666666667 : 44.9787527897135 : JumpStart); (13.0833333333333 : 44.9787527897135 : JumpEnd); (15.1354141666667 : 44.9787527897135 : JumpStart); (15.3020808333333 : 44.9787527897135 : JumpEnd); (15.75 : 44.9787527897135); (15.75 : 38.5881168619792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/DirectSell/DirectSell_ReturnDirectSell" />
+      <nodes>
+        <classShapeMoniker Id="49537179-903a-4c77-8c8c-fb7a85f1fede" />
+        <classShapeMoniker Id="6d260236-2356-4705-bb13-839c678ebd2e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 47.5612683691406); (15.2187475 : 47.5612683691406); (15.2187475 : 38.5881168619792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/DirectSell/DirectSell_ReturnDirectSell1" />
+      <nodes>
+        <classShapeMoniker Id="49537179-903a-4c77-8c8c-fb7a85f1fede" />
+        <classShapeMoniker Id="6d260236-2356-4705-bb13-839c678ebd2e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(14 : 36.3854077148438); (14.75 : 36.3854077148438)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/DirectSellProduct/DirectSellProduct_ReturnDirectSell" />
+      <nodes>
+        <classShapeMoniker Id="e371b222-e0c6-4ae0-ab59-c0bd4ed0ec19" />
+        <classShapeMoniker Id="6d260236-2356-4705-bb13-839c678ebd2e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 27.692371671274); (5.875 : 28.067371671274); (5.875 : 33.5); (6.26041666666667 : 33.5 : JumpStart); (6.42708333333333 : 33.5 : JumpEnd); (7.41666666666667 : 33.5 : JumpStart); (7.58333333333333 : 33.5 : JumpEnd); (8.91666666666667 : 33.5 : JumpStart); (9.08333333333333 : 33.5 : JumpEnd); (14.125 : 33.5); (14.75 : 34.125)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_ReturnDirectSell" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="6d260236-2356-4705-bb13-839c678ebd2e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.76562625 : 27.6939111328125); (4.76562625 : 33.6875); (4.81510604166667 : 33.6875 : JumpStart); (5.24739895833333 : 33.6875 : JumpEnd); (5.34635854166667 : 33.6875 : JumpStart); (5.51302520833333 : 33.6875 : JumpEnd); (6.26041666666667 : 33.6875 : JumpStart); (6.42708333333333 : 33.6875 : JumpEnd); (7.41666666666667 : 33.6875 : JumpStart); (7.58333333333333 : 33.6875 : JumpEnd); (8.91666666666667 : 33.6875 : JumpStart); (9.08333333333333 : 33.6875 : JumpEnd); (14.2291666666667 : 33.6875 : JumpStart); (14.3958333333333 : 33.6875 : JumpEnd); (17.75 : 33.6875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_ReturnProduct" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="224e8eab-6836-40d8-9bea-2a0328271ac8" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(16.9375025 : 25.4247054036458); (16.9375025 : 33.0624975); (17.75 : 33.0624975)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/ProductStock/ProductStock_ReturnProduct" />
+      <nodes>
+        <classShapeMoniker Id="58a6ce08-bb99-4340-8f4f-61398d139dad" />
+        <classShapeMoniker Id="224e8eab-6836-40d8-9bea-2a0328271ac8" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(6.34375 : 38.125); (6.34375 : 33.3974519856771); (7.41666666666667 : 33.3974519856771 : JumpStart); (7.58333333333333 : 33.3974519856771 : JumpEnd); (8.91666666666667 : 33.3974519856771 : JumpStart); (9.08333333333333 : 33.3974519856771 : JumpEnd); (17.75 : 33.3974519856771)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Sell/Sell_ReturnProduct" />
+      <nodes>
+        <classShapeMoniker Id="fdc2aade-6594-49df-83d2-93a462a5bc58" />
+        <classShapeMoniker Id="224e8eab-6836-40d8-9bea-2a0328271ac8" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(6.3750025 : 38.125); (6.3750025 : 33.96875); (7.41666666666667 : 33.96875 : JumpStart); (7.58333333333333 : 33.96875 : JumpEnd); (12.9166666666667 : 33.96875 : JumpStart); (13.0833333333333 : 33.96875 : JumpEnd); (14.5104166666667 : 33.96875 : JumpStart); (14.6770833333333 : 33.96875 : JumpEnd); (17.75 : 33.96875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Sell/Sell_ReturnProduct1" />
+      <nodes>
+        <classShapeMoniker Id="fdc2aade-6594-49df-83d2-93a462a5bc58" />
+        <classShapeMoniker Id="224e8eab-6836-40d8-9bea-2a0328271ac8" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.23437375 : 27.6939111328125); (4.23437375 : 40.5488598632813); (4.41666666666667 : 40.5488598632813 : JumpStart); (4.58333333333333 : 40.5488598632813 : JumpEnd); (4.94791916666667 : 40.5488598632813 : JumpStart); (5.11458583333333 : 40.5488598632813 : JumpEnd); (5.34635854166667 : 40.5488598632813 : JumpStart); (5.51302520833333 : 40.5488598632813 : JumpEnd); (6.25 : 40.5488598632813)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_Sell" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="fdc2aade-6594-49df-83d2-93a462a5bc58" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.70312125 : 27.6939111328125); (3.70312125 : 39.3056774316406); (3.88541416666667 : 39.3056774316406 : JumpStart); (4.05208083333333 : 39.3056774316406 : JumpEnd); (4.15104041666667 : 39.3056774316406 : JumpStart); (4.31770708333333 : 39.3056774316406 : JumpEnd); (4.41666666666667 : 39.3056774316406 : JumpStart); (4.58333333333333 : 39.3056774316406 : JumpEnd); (4.94791916666667 : 39.3056774316406 : JumpStart); (5.11458583333333 : 39.3056774316406 : JumpEnd); (5.34635854166667 : 39.3056774316406 : JumpStart); (5.51302520833333 : 39.3056774316406 : JumpEnd); (6.25 : 39.3056774316406)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_Sell1" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="fdc2aade-6594-49df-83d2-93a462a5bc58" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.429691875 : 27.6939111328125); (5.429691875 : 41.7920422949219); (6.25 : 41.7920422949219)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_Sell2" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="fdc2aade-6594-49df-83d2-93a462a5bc58" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 38.715517578125); (12.9166666666667 : 38.715517578125 : JumpStart); (13.0833333333333 : 38.715517578125 : JumpEnd); (15.1354141666667 : 38.715517578125 : JumpStart); (15.3020808333333 : 38.715517578125 : JumpEnd); (15.6666666666667 : 38.715517578125 : JumpStart); (15.8333333333333 : 38.715517578125 : JumpEnd); (18.75 : 38.715517578125); (18.75 : 37.1554182942708)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/SellProduct/SellProduct_ReturnProduct" />
+      <nodes>
+        <classShapeMoniker Id="8f5b6538-dc78-46bc-8574-d9f5beb7cd3d" />
+        <classShapeMoniker Id="224e8eab-6836-40d8-9bea-2a0328271ac8" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.164065625 : 27.6939111328125); (5.164065625 : 36.09375); (5.34635854166667 : 36.09375 : JumpStart); (5.51302520833333 : 36.09375 : JumpEnd); (6.26041666666667 : 36.09375 : JumpStart); (6.45833583333333 : 36.09375 : JumpEnd); (7.41666666666667 : 36.09375 : JumpStart); (7.58333333333333 : 36.09375 : JumpEnd); (9 : 36.09375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_SellProduct" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="8f5b6538-dc78-46bc-8574-d9f5beb7cd3d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.898439375 : 27.6939111328125); (4.898439375 : 35.0781225); (4.94791916666667 : 35.0781225 : JumpStart); (5.24739895833333 : 35.0781225 : JumpEnd); (5.34635854166667 : 35.0781225 : JumpStart); (5.51302520833333 : 35.0781225 : JumpEnd); (6.26041666666667 : 35.0781225 : JumpStart); (6.45833583333333 : 35.0781225 : JumpEnd); (7.41666666666667 : 35.0781225 : JumpStart); (7.58333333333333 : 35.0781225 : JumpEnd); (9 : 35.0781225)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Employee/Employee_SellProduct1" />
+      <nodes>
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+        <classShapeMoniker Id="8f5b6538-dc78-46bc-8574-d9f5beb7cd3d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 38.4527091471354); (8.41666666666667 : 38.4527091471354 : JumpStart); (8.58333333333333 : 38.4527091471354 : JumpEnd); (9 : 38.4527091471354)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Sell/Sell_SellProduct" />
+      <nodes>
+        <classShapeMoniker Id="fdc2aade-6594-49df-83d2-93a462a5bc58" />
+        <classShapeMoniker Id="8f5b6538-dc78-46bc-8574-d9f5beb7cd3d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(9.70923076923077 : 38.7804182942708); (9.70923076923077 : 39.0304182942708); (10.3046153846154 : 39.0304182942708); (10.3046153846154 : 38.7804182942708)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ShivDataContext/SellProduct/SellProduct_SellProduct" />
+      <nodes>
+        <classShapeMoniker Id="8f5b6538-dc78-46bc-8574-d9f5beb7cd3d" />
+        <classShapeMoniker Id="8f5b6538-dc78-46bc-8574-d9f5beb7cd3d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 25.8565991210938); (3.5 : 25.8565991210938)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Shop/Shop_Employee" />
+      <nodes>
+        <classShapeMoniker Id="a0afcf1f-6bc7-4375-b4d6-6ceee74e4c36" />
+        <classShapeMoniker Id="c2d5259d-405a-4369-9fa5-c44e0826cc26" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.75 : 24.875); (1.75 : 23.75); (4.41666666666667 : 23.75 : JumpStart); (4.58333333333333 : 23.75 : JumpEnd); (6 : 23.75); (6 : 25.2372054036458); (8.32291666666667 : 25.2372054036458 : JumpStart); (8.48958333333333 : 25.2372054036458 : JumpEnd); (8.54166666666667 : 25.2372054036458 : JumpStart); (8.70833333333333 : 25.2372054036458 : JumpEnd); (9 : 25.2372054036458); (9 : 23.875); (11.5 : 23.875); (11.5 : 21); (11.5416666666667 : 21 : JumpStart); (11.7083333333333 : 21 : JumpEnd); (14.375 : 21); (14.375 : 24.7247810527344); (14.6666666666667 : 24.7247810527344 : JumpStart); (14.9270833333333 : 24.7247810527344 : JumpEnd); (15 : 24.7247810527344)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Shop/Shop_ProductStock" />
+      <nodes>
+        <classShapeMoniker Id="a0afcf1f-6bc7-4375-b4d6-6ceee74e4c36" />
+        <classShapeMoniker Id="58a6ce08-bb99-4340-8f4f-61398d139dad" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.75 : 26.8381982421875); (1.75 : 29.4050744042969); (2.19791916666667 : 29.4050744042969 : JumpStart); (2.36458583333333 : 29.4050744042969 : JumpEnd); (3.61978791666667 : 29.4050744042969 : JumpStart); (3.78645458333333 : 29.4050744042969 : JumpEnd); (3.88541416666667 : 29.4050744042969 : JumpStart); (4.05208083333333 : 29.4050744042969 : JumpEnd); (4.15104041666667 : 29.4050744042969 : JumpStart); (4.31770708333333 : 29.4050744042969 : JumpEnd); (4.41666666666667 : 29.4050744042969 : JumpStart); (4.58333333333333 : 29.4050744042969 : JumpEnd); (4.68229291666667 : 29.4050744042969 : JumpStart); (5.51302520833333 : 29.4050744042969 : JumpEnd); (5.79166666666667 : 29.4050744042969 : JumpStart); (5.95833333333333 : 29.4050744042969 : JumpEnd); (7.29166666666667 : 29.4050744042969 : JumpStart); (7.45833333333333 : 29.4050744042969 : JumpEnd); (8.85416666666667 : 29.4050744042969 : JumpStart); (9.08333333333333 : 29.4050744042969 : JumpEnd); (9.25 : 29.4050744042969)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Shop/Shop_Purchase" />
+      <nodes>
+        <classShapeMoniker Id="a0afcf1f-6bc7-4375-b4d6-6ceee74e4c36" />
+        <classShapeMoniker Id="7c0a300f-e467-4124-8cb0-d5af3c51d329" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.2812525 : 26.8381982421875); (2.2812525 : 37.1093775); (3.61978791666667 : 37.1093775 : JumpStart); (3.78645458333333 : 37.1093775 : JumpEnd); (3.88541416666667 : 37.1093775 : JumpStart); (4.05208083333333 : 37.1093775 : JumpEnd); (4.15104041666667 : 37.1093775 : JumpStart); (4.31770708333333 : 37.1093775 : JumpEnd); (4.41666666666667 : 37.1093775 : JumpStart); (4.58333333333333 : 37.1093775 : JumpEnd); (4.94791916666667 : 37.1093775 : JumpStart); (5.11458583333333 : 37.1093775 : JumpEnd); (5.34635854166667 : 37.1093775 : JumpStart); (5.51302520833333 : 37.1093775 : JumpEnd); (6.26041666666667 : 37.1093775 : JumpStart); (6.45833583333333 : 37.1093775 : JumpEnd); (7.41666666666667 : 37.1093775 : JumpStart); (7.58333333333333 : 37.1093775 : JumpEnd); (9 : 37.1093775)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Shop/Shop_SellProduct" />
+      <nodes>
+        <classShapeMoniker Id="a0afcf1f-6bc7-4375-b4d6-6ceee74e4c36" />
+        <classShapeMoniker Id="8f5b6538-dc78-46bc-8574-d9f5beb7cd3d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(14.25 : 19.8237371610577); (14.65625 : 20.2299871610577); (14.65625 : 23.1999243509115); (14.6666666666667 : 23.1999243509115 : JumpStart); (14.9270833333333 : 23.1999243509115 : JumpEnd); (15 : 23.1999243509115)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Size/Size_ProductStock" />
+      <nodes>
+        <classShapeMoniker Id="fb31e516-53d0-4a23-b9d3-dd5377c48818" />
+        <classShapeMoniker Id="58a6ce08-bb99-4340-8f4f-61398d139dad" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(14.25 : 19.8018796865986); (14.75 : 20.3018796865986); (14.75 : 26); (14.7604166666667 : 26 : JumpStart); (14.9270833333333 : 26 : JumpEnd); (15.9166666666667 : 26 : JumpStart); (16.0833333333333 : 26 : JumpEnd); (16.8229166666667 : 26 : JumpStart); (17.0208358333333 : 26 : JumpEnd); (17.375 : 26); (17.75 : 26.375)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ShivDataContext/Size/Size_PurchaseProduct" />
+      <nodes>
+        <classShapeMoniker Id="fb31e516-53d0-4a23-b9d3-dd5377c48818" />
+        <classShapeMoniker Id="c99be5c1-4703-47a3-914a-57c143c7c94d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 30.5615374615385); (8.9375 : 30.1240374615385); (8.9375 : 23.6186027018229); (11.4166666666667 : 23.6186027018229 : JumpStart); (11.7083333333333 : 23.6186027018229 : JumpEnd); (11.7916666666667 : 23.6186027018229 : JumpStart); (11.9583333333333 : 23.6186027018229 : JumpEnd); (12 : 23.6186027018229)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Supplier/Supplier_GoodsReturn" />
+      <nodes>
+        <classShapeMoniker Id="40f0b8ff-ced0-4890-954e-73f2721d3218" />
+        <classShapeMoniker Id="92ebddfc-2b0b-4387-b1c9-f87a4c22874a" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(7.375 : 30.5); (7.375 : 29.0401025390625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Supplier/Supplier_GrSupplier" />
+      <nodes>
+        <classShapeMoniker Id="40f0b8ff-ced0-4890-954e-73f2721d3218" />
+        <classShapeMoniker Id="980c05ee-88b2-4666-8efb-f676b3d40ebc" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 31.8560796617588); (8.91666666666667 : 31.8560796617588 : JumpStart); (9.08333333333333 : 31.8560796617588 : JumpEnd); (9.25 : 31.8560796617588)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Supplier/Supplier_Purchase" />
+      <nodes>
+        <classShapeMoniker Id="40f0b8ff-ced0-4890-954e-73f2721d3218" />
+        <classShapeMoniker Id="7c0a300f-e467-4124-8cb0-d5af3c51d329" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(7.5 : 33.2324039713542); (7.5 : 37.875); (8.5 : 37.875); (8.5 : 40.7989005533854); (9.25 : 40.7989005533854)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/Supplier/Supplier_SupplierPayment" />
+      <nodes>
+        <classShapeMoniker Id="40f0b8ff-ced0-4890-954e-73f2721d3218" />
+        <classShapeMoniker Id="cd037faa-87e6-457b-978b-62553cbc18fe" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(17 : 23.9728323379908); (17.1666666666667 : 23.9728323379908 : JumpStart); (17.3333333333333 : 23.9728323379908 : JumpEnd); (17.75 : 23.9728323379908)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/ProductStock/ProductStock_TransferToSVItem" />
+      <nodes>
+        <classShapeMoniker Id="58a6ce08-bb99-4340-8f4f-61398d139dad" />
+        <classShapeMoniker Id="ee54aba4-2b08-48d1-a17f-82e0f68ba596" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(17 : 19.9527498372396); (18.75 : 19.9527498372396); (18.75 : 23.25)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ShivDataContext/TransferToSV/TransferToSV_TransferToSVItem" />
+      <nodes>
+        <classShapeMoniker Id="94a38da2-a167-46e1-82af-a1b848f2e0d2" />
+        <classShapeMoniker Id="ee54aba4-2b08-48d1-a17f-82e0f68ba596" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>
