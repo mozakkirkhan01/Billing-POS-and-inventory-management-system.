@@ -991,7 +991,7 @@ namespace ShivTextile.Controllers.api
             {
                 response.Message = ex.Message;
                 response.Data = null;
-                response.ErrorDetails = ex.StackTrace; 
+                response.ErrorDetails = ex.StackTrace;
             }
             return response;
         }
@@ -1260,7 +1260,7 @@ namespace ShivTextile.Controllers.api
                         DailyWiseSales = dailyWiseSales,
                         ProductWiseSales = productWiseSales,
                         CategoryWiseSales = categoryWiseSales,
-                         DirectSellProductDetails = directSellProductDetails
+                        DirectSellProductDetails = directSellProductDetails
                     };
 
 
@@ -1307,6 +1307,7 @@ namespace ShivTextile.Controllers.api
                         join e in dataContext.Employees on sp.EmployeeId equals e.EmployeeId
                         where
                             (model.ShopId == 0 || sp.ShopId == model.ShopId)
+                            && (model.ShopId == 0 || e.ShopId == model.ShopId) //mozakkir
                             && s.InvoiceDate >= fromDate
                             && s.InvoiceDate <= toDate
                         select new
@@ -1340,7 +1341,8 @@ namespace ShivTextile.Controllers.api
                         join ds in dataContext.DirectSells on dsp.DirectSellId equals ds.DirectSellId
                         join e in dataContext.Employees on dsp.EmployeeId equals e.EmployeeId
                         where
-                            ds.InvoiceDate >= fromDate
+                        (model.ShopId == 0 || e.ShopId == model.ShopId)  // ✅ ADD THIS LINE mozakkir
+                            && ds.InvoiceDate >= fromDate
                             && ds.InvoiceDate <= toDate
                         select new
                         {
@@ -1390,14 +1392,14 @@ namespace ShivTextile.Controllers.api
                                 .Distinct()
                                 .ToList();
 
-                    // Summary for this employee
-                    var summary = new
+                            // Summary for this employee
+                            var summary = new
                             {
                                 EmployeeId = empGroup.Key.EmployeeId,
                                 EmployeeName = empGroup.Key.EmployeeName,
                                 ShopName = model.ShopId > 0
-                                    ? dataContext.Shops.FirstOrDefault(s => s.ShopId == model.ShopId)?.ShopName
-                                    : "All Shops",
+                                            ? dataContext.Shops.FirstOrDefault(s => s.ShopId == model.ShopId)?.ShopName
+                                            : "All Shops",
                                 TotalNoOfSales = uniqueSales.Count,
                                 NormalSellCount = uniqueSales.Count(x => x.SellType == "Normal"),
                                 DirectSellCount = uniqueSales.Count(x => x.SellType == "Direct"),
@@ -1410,23 +1412,23 @@ namespace ShivTextile.Controllers.api
                                 TotalDuesAmount = uniqueSales.Sum(x =>
                                     empSales.First(p => p.SellId == x.SellId && p.SellType == x.SellType).DuesAmount),
                                 AverageSaleValue = uniqueSales.Count > 0
-                                    ? uniqueSales.Sum(x => empSales.First(p => p.SellId == x.SellId && p.SellType == x.SellType).NetAmount) / uniqueSales.Count
-                                    : 0
+                                            ? uniqueSales.Sum(x => empSales.First(p => p.SellId == x.SellId && p.SellType == x.SellType).NetAmount) / uniqueSales.Count
+                                            : 0
                             };
 
-                    // Sell Type Breakdown
-                    var sellTypeBreakdown = empSales
-                                .GroupBy(x => x.SellType)
-                                .Select(g => new
-                                {
-                                    SellType = g.Key,
-                                    TotalSales = g.Select(x => x.SellId).Distinct().Count(),
-                                    TotalQuantity = (int)g.Sum(x => x.Quantity),
-                                    TotalAmount = g.Sum(x => x.GrossAmount),
-                                    TotalDiscount = g.Sum(x => x.DiscountAmount),
-                                    NetAmount = g.GroupBy(x => x.SellId).Select(x => x.First().NetAmount).Sum()
-                                })
-                                .ToList();
+                            // Sell Type Breakdown
+                            var sellTypeBreakdown = empSales
+                                        .GroupBy(x => x.SellType)
+                                        .Select(g => new
+                                        {
+                                            SellType = g.Key,
+                                            TotalSales = g.Select(x => x.SellId).Distinct().Count(),
+                                            TotalQuantity = (int)g.Sum(x => x.Quantity),
+                                            TotalAmount = g.Sum(x => x.GrossAmount),
+                                            TotalDiscount = g.Sum(x => x.DiscountAmount),
+                                            NetAmount = g.GroupBy(x => x.SellId).Select(x => x.First().NetAmount).Sum()
+                                        })
+                                        .ToList();
 
                             return new
                             {

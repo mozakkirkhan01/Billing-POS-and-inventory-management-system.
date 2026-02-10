@@ -26,8 +26,8 @@ namespace Shiv.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=FAIZ-AOF\\SQLEXPRESS;Initial Catalog=ShivTextile;Persist Security Info" +
-            "=True;User ID=sa;Password=123")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=FAIZ-AOF\\SQLEXPRESS01;Initial Catalog=ShivTextile;Persist Security In" +
+            "fo=True;User ID=sa;Password=123")]
         public string ShivTextileConnectionString1 {
             get {
                 return ((string)(this["ShivTextileConnectionString1"]));

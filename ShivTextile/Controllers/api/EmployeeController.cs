@@ -39,6 +39,7 @@ namespace ShivTextile.Controllers.api
                                d1.AlternateNo,
                                d1.Email,
                                d1.FullAddress,
+                               d1.Shop.Address,
                                d1.Status,
                                d1.ShopId,
                                d1.Shop.ShopName,
