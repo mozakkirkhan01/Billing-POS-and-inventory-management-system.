@@ -48,7 +48,7 @@ namespace ShivTextile.Controllers.api
                                d1.EmployeePhoto,
                            };
 
-                ResponseMessage.EmployeeList = list.ToList();
+                ResponseMessage.EmployeeList = list.OrderBy(x=>x.EmployeeName).ToList();
                 ResponseMessage.Message = ConstantData.SuccessMessage;
             }
             catch (Exception ex)

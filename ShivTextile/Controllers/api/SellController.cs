@@ -1034,6 +1034,7 @@ namespace ShivTextile.Controllers.api
                             SellingPrice = sp.SellingPrice,
                             GrossAmount = sp.GrossAmount,
                             DiscountAmount = sp.DiscountAmount,
+                            TaxableAmount = sp.TaxableAmount,
                             CGSTAmount = sp.CGSTAmount,
                             SGSTAmount = sp.SGSTAmount,
                             IGSTAmount = sp.IGSTAmount,
@@ -1066,6 +1067,7 @@ namespace ShivTextile.Controllers.api
                             SellingPrice = dsp.SellingPrice,
                             GrossAmount = dsp.GrossAmount,
                             DiscountAmount = dsp.DiscountAmount,
+                            TaxableAmount = dsp.TaxableAmount,
                             CGSTAmount = dsp.CGSTAmount,
                             SGSTAmount = dsp.SGSTAmount,
                             IGSTAmount = dsp.IGSTAmount,
@@ -1326,6 +1328,7 @@ namespace ShivTextile.Controllers.api
                             SellingPrice = sp.SellingPrice,
                             GrossAmount = sp.GrossAmount,
                             DiscountAmount = sp.DiscountAmount,
+                            TaxableAmount = sp.TaxableAmount,
                             CGSTAmount = sp.CGSTAmount,
                             SGSTAmount = sp.SGSTAmount,
                             IGSTAmount = sp.IGSTAmount,
@@ -1360,6 +1363,7 @@ namespace ShivTextile.Controllers.api
                             SellingPrice = dsp.SellingPrice,
                             GrossAmount = dsp.GrossAmount,
                             DiscountAmount = dsp.DiscountAmount,
+                            TaxableAmount = dsp.TaxableAmount,
                             CGSTAmount = dsp.CGSTAmount,
                             SGSTAmount = dsp.SGSTAmount,
                             IGSTAmount = dsp.IGSTAmount,
@@ -1407,8 +1411,10 @@ namespace ShivTextile.Controllers.api
                                 TotalSalesAmount = empSales.Sum(x => x.GrossAmount),
                                 TotalDiscountGiven = empSales.Sum(x => x.DiscountAmount),
                                 TotalTaxAmount = empSales.Sum(x => x.CGSTAmount + x.SGSTAmount + x.IGSTAmount),
-                                TotalNetAmount = uniqueSales.Sum(x =>
-                                    empSales.First(p => p.SellId == x.SellId && p.SellType == x.SellType).NetAmount),
+                                TotalNetAmount = empSales.Sum(x => x.GrossAmount),
+                                TotalTaxableAmount = empSales.Sum(x => x.TaxableAmount),
+                                //TotalSellingPrice = allSellProducts.Sum(x => x.SellingPrice * x.Quantity),  // ← ADD THIS LINE
+                                TotalSellingPrice = empSales.Sum(x => x.SellingPrice),
                                 TotalDuesAmount = uniqueSales.Sum(x =>
                                     empSales.First(p => p.SellId == x.SellId && p.SellType == x.SellType).DuesAmount),
                                 AverageSaleValue = uniqueSales.Count > 0

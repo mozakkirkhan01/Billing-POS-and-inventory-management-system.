@@ -372,6 +372,7 @@ namespace ShivTextile.Controllers.api
                                       d1.GrandTotal,
                                       d1.SellStatus,
                                       d1.DuesAmount,
+                                      d1.Employee.EmployeeName,
                                   }).First();
 
                 var DirectSellProductList = (from p1 in dataContext.DirectSellProducts
@@ -406,7 +407,8 @@ namespace ShivTextile.Controllers.api
                                                  p1.IGSTAmount,
                                                  p1.GrossAmount,
                                                  p1.UpdatedDate,
-                                                 p1.SellingStatus
+                                                 p1.SellingStatus,
+                                                 p1.Employee.EmployeeName
                                              }).ToList();
 
                 ResponseMessage.DirectSell = DirectSell;
