@@ -713,6 +713,13 @@ namespace ShivTextile.Controllers.api
                     SellProduct.ProductStockId = x1.ProductStockId;
 
                     // *** NEW: Save the EmployeeId for each product ***
+                    if (x1.EmployeeId == null)
+                    {
+                        throw new Exception("EmployeeId cannot be null");
+                    }
+
+                    SellProduct.EmployeeId = x1.EmployeeId;
+
                     SellProduct.EmployeeId = x1.EmployeeId;
 
                     if (SellProduct.SellProductId == 0)
@@ -1002,7 +1009,6 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject GetUnifiedEmployeeSalesReport(EmployeeSalesReportModel model)
         {
             dynamic response = new ExpandoObject();
-
             try
             {
                 using (ShivDataContext dataContext = new ShivDataContext())
@@ -1266,13 +1272,7 @@ namespace ShivTextile.Controllers.api
                     };
 
 
-                    //response.Data = new
-                    //{
-                    //    Summary = summary,
-                    //    SellDetails = sellDetails,
-                    //    SellTypeBreakdown = sellTypeBreakdown,
-                    //    DailyWiseSales = dailyWiseSales
-                    //};
+                    
 
                     response.Message = ConstantData.SuccessMessage;
                 }
@@ -1304,73 +1304,89 @@ namespace ShivTextile.Controllers.api
 
                     #region NORMAL SELL
                     var normalSellProducts = (
-                        from sp in dataContext.SellProducts
-                        join s in dataContext.Sells on sp.SellId equals s.SellId
-                        join e in dataContext.Employees on sp.EmployeeId equals e.EmployeeId
-                        where
-                            (model.ShopId == 0 || sp.ShopId == model.ShopId)
-                            && (model.ShopId == 0 || e.ShopId == model.ShopId) //mozakkir
-                            && s.InvoiceDate >= fromDate
-                            && s.InvoiceDate <= toDate
-                        select new
-                        {
-                            SellType = "Normal",
-                            SellId = sp.SellId,
-                            InvoiceNo = s.InvoiceNo,
-                            InvoiceDate = s.InvoiceDate,
-                            CustomerName = s.CustomerName,
-                            MobileNo = s.MobileNo,
-                            EmployeeId = sp.EmployeeId,
-                            EmployeeName = e.EmployeeName,
-                            ShopId = sp.ShopId,
-                            ProductStockId = sp.ProductStockId,
-                            Quantity = sp.Quantity,
-                            SellingPrice = sp.SellingPrice,
-                            GrossAmount = sp.GrossAmount,
-                            DiscountAmount = sp.DiscountAmount,
-                            TaxableAmount = sp.TaxableAmount,
-                            CGSTAmount = sp.CGSTAmount,
-                            SGSTAmount = sp.SGSTAmount,
-                            IGSTAmount = sp.IGSTAmount,
-                            NetAmount = s.NetAmount,
-                            DuesAmount = s.DuesAmount ?? 0,
-                            SellStatus = s.SellStatus
-                        }).ToList();
+                              from sp in dataContext.SellProducts
+                              join s in dataContext.Sells on sp.SellId equals s.SellId
+
+                              join e in dataContext.Employees
+                                  on sp.EmployeeId equals e.EmployeeId into empJoin
+                              from e in empJoin.DefaultIfEmpty()
+
+                              where
+                                 (model.ShopId == 0 || dataContext.Employees
+                                .Where(emp => emp.EmployeeId == s.CreatedBy)
+                                .Select(emp => emp.ShopId)
+                                .FirstOrDefault() == model.ShopId)
+                                  && s.InvoiceDate >= fromDate
+                                  && s.InvoiceDate <= toDate
+
+                              select new
+                              {
+                                  SellType = "Normal",
+                                  SellId = sp.SellId,
+                                  InvoiceNo = s.InvoiceNo,
+                                  InvoiceDate = s.InvoiceDate,
+                                  CustomerName = s.CustomerName,
+                                  MobileNo = s.MobileNo,
+
+                                  EmployeeId = sp.EmployeeId,
+                                  EmployeeName = e != null ? e.EmployeeName : "Unknown Employee",   // ✅ FIX
+
+                                  ShopId = sp.ShopId,
+                                  Quantity = sp.Quantity,
+                                  SellingPrice = sp.SellingPrice,
+                                  GrossAmount = sp.GrossAmount,
+                                  DiscountAmount = sp.DiscountAmount,
+                                  TaxableAmount = sp.TaxableAmount,
+                                  CGSTAmount = sp.CGSTAmount,
+                                  SGSTAmount = sp.SGSTAmount,
+                                  IGSTAmount = sp.IGSTAmount,
+                                  NetAmount = s.NetAmount,
+                                  DuesAmount = s.DuesAmount ?? 0,
+                                  SellStatus = s.SellStatus
+                              }).ToList();
+
                     #endregion
 
                     #region DIRECT SELL
                     var directSellProducts = (
-                        from dsp in dataContext.DirectSellProducts
-                        join ds in dataContext.DirectSells on dsp.DirectSellId equals ds.DirectSellId
-                        join e in dataContext.Employees on dsp.EmployeeId equals e.EmployeeId
-                        where
-                        (model.ShopId == 0 || e.ShopId == model.ShopId)  // ✅ ADD THIS LINE mozakkir
-                            && ds.InvoiceDate >= fromDate
-                            && ds.InvoiceDate <= toDate
-                        select new
-                        {
-                            SellType = "Direct",
-                            SellId = dsp.DirectSellId,
-                            InvoiceNo = ds.InvoiceNo,
-                            InvoiceDate = ds.InvoiceDate,
-                            CustomerName = ds.CustomerName,
-                            MobileNo = ds.MobileNo,
-                            EmployeeId = dsp.EmployeeId,
-                            EmployeeName = e.EmployeeName,
-                            ShopId = (int?)0,
-                            ProductStockId = 0,
-                            Quantity = dsp.Quantity,
-                            SellingPrice = dsp.SellingPrice,
-                            GrossAmount = dsp.GrossAmount,
-                            DiscountAmount = dsp.DiscountAmount,
-                            TaxableAmount = dsp.TaxableAmount,
-                            CGSTAmount = dsp.CGSTAmount,
-                            SGSTAmount = dsp.SGSTAmount,
-                            IGSTAmount = dsp.IGSTAmount,
-                            NetAmount = ds.NetAmount,
-                            DuesAmount = ds.DuesAmount ?? 0,
-                            SellStatus = ds.SellStatus
-                        }).ToList();
+                                 from dsp in dataContext.DirectSellProducts
+                                 join ds in dataContext.DirectSells on dsp.DirectSellId equals ds.DirectSellId
+
+                                 join e in dataContext.Employees
+                                     on dsp.EmployeeId equals e.EmployeeId into empJoin
+                                 from e in empJoin.DefaultIfEmpty()
+
+                                 where
+                                     ds.InvoiceDate >= fromDate
+                                     && ds.InvoiceDate <= toDate
+                                     && (model.ShopId == 0 || (e != null && e.ShopId == model.ShopId))
+
+                                 select new
+                                 {
+                                     SellType = "Direct",
+                                     SellId = dsp.DirectSellId,
+                                     InvoiceNo = ds.InvoiceNo,
+                                     InvoiceDate = ds.InvoiceDate,
+                                     CustomerName = ds.CustomerName,
+                                     MobileNo = ds.MobileNo,
+
+                                     EmployeeId = dsp.EmployeeId,
+                                     EmployeeName = e != null ? e.EmployeeName : "Unknown Employee",   // ✅ FIX
+
+                                     ShopId = (int?)0,
+                                     Quantity = dsp.Quantity,
+                                     SellingPrice = dsp.SellingPrice,
+                                     GrossAmount = dsp.GrossAmount,
+                                     DiscountAmount = dsp.DiscountAmount,
+                                     TaxableAmount = dsp.TaxableAmount,
+                                     CGSTAmount = dsp.CGSTAmount,
+                                     SGSTAmount = dsp.SGSTAmount,
+                                     IGSTAmount = dsp.IGSTAmount,
+                                     NetAmount = ds.NetAmount,
+                                     DuesAmount = ds.DuesAmount ?? 0,
+                                     SellStatus = ds.SellStatus
+                                 }).ToList();
+
                     #endregion
 
                     var allSellProducts = normalSellProducts
@@ -1414,7 +1430,7 @@ namespace ShivTextile.Controllers.api
                                 TotalNetAmount = empSales.Sum(x => x.GrossAmount),
                                 TotalTaxableAmount = empSales.Sum(x => x.TaxableAmount),
                                 //TotalSellingPrice = allSellProducts.Sum(x => x.SellingPrice * x.Quantity),  // ← ADD THIS LINE
-                                TotalSellingPrice = empSales.Sum(x => x.SellingPrice),
+                                TotalSellingPrice = empSales.Sum(x => x.SellingPrice * x.Quantity),
                                 TotalDuesAmount = uniqueSales.Sum(x =>
                                     empSales.First(p => p.SellId == x.SellId && p.SellType == x.SellType).DuesAmount),
                                 AverageSaleValue = uniqueSales.Count > 0
@@ -1451,6 +1467,93 @@ namespace ShivTextile.Controllers.api
                         .Distinct()
                         .ToList();
 
+                    var normalTaxableAmount = dataContext.SellProducts
+                        .Where(sp =>
+                            sp.Sell.InvoiceDate >= fromDate &&
+                            sp.Sell.InvoiceDate <= toDate &&
+                            (
+                                model.ShopId == 0
+                                || dataContext.Employees
+                                    .Where(emp => emp.EmployeeId == sp.Sell.CreatedBy)
+                                    .Select(emp => emp.ShopId)
+                                    .FirstOrDefault() == model.ShopId
+                            )
+                        )
+                        .Sum(sp => (decimal?)sp.TaxableAmount) ?? 0;
+
+
+                    var directTaxableAmount = dataContext.DirectSellProducts
+                        .Where(dsp =>
+                            dsp.DirectSell.InvoiceDate >= fromDate &&
+                            dsp.DirectSell.InvoiceDate <= toDate &&
+                            (
+                                model.ShopId == 0
+                                || dataContext.Employees
+                                    .Where(emp => emp.EmployeeId == dsp.DirectSell.CreatedBy)
+                                    .Select(emp => emp.ShopId)
+                                    .FirstOrDefault() == model.ShopId
+                            )
+                        )
+                        .Sum(dsp => (decimal?)dsp.TaxableAmount) ?? 0;
+
+
+
+
+                    var normalSellingPrice = dataContext.SellProducts
+       .Where(sp =>
+           sp.Sell.InvoiceDate >= fromDate &&
+           sp.Sell.InvoiceDate <= toDate &&
+           (
+               model.ShopId == 0
+               || dataContext.Employees
+                   .Where(emp => emp.EmployeeId == sp.Sell.CreatedBy)
+                   .Select(emp => emp.ShopId)
+                   .FirstOrDefault() == model.ShopId
+           )
+       )
+       .Sum(sp => (decimal?)(sp.SellingPrice * sp.Quantity)) ?? 0;
+
+
+                    var directSellingPrice = dataContext.DirectSellProducts
+    .Where(dsp =>
+        dsp.DirectSell.InvoiceDate >= fromDate &&
+        dsp.DirectSell.InvoiceDate <= toDate &&
+        (
+            model.ShopId == 0
+            || dataContext.Employees
+                .Where(emp => emp.EmployeeId == dsp.DirectSell.CreatedBy)
+                .Select(emp => emp.ShopId)
+                .FirstOrDefault() == model.ShopId
+        )
+    )
+    .Sum(dsp => (decimal?)(dsp.SellingPrice * dsp.Quantity)) ?? 0;
+
+
+
+
+                    var normalNetAmount = dataContext.Sells
+                        .Where(s =>
+                            s.InvoiceDate >= fromDate &&
+                            s.InvoiceDate <= toDate &&
+                            (model.ShopId == 0 || dataContext.Employees
+                                .Where(e => e.EmployeeId == s.CreatedBy)
+                                .Select(e => e.ShopId)
+                                .FirstOrDefault() == model.ShopId)
+                        )
+                        .Sum(s => (decimal?)s.NetAmount) ?? 0;
+                    var directNetAmount = dataContext.DirectSells
+                        .Where(ds =>
+                            ds.InvoiceDate >= fromDate &&
+                            ds.InvoiceDate <= toDate &&
+                            (model.ShopId == 0 || dataContext.Employees
+                                .Where(e => e.EmployeeId == ds.CreatedBy)
+                                .Select(e => e.ShopId)
+                                .FirstOrDefault() == model.ShopId)
+                        )
+                        .Sum(ds => (decimal?)ds.NetAmount) ?? 0;
+
+
+
                     var shopSummary = new
                     {
                         ShopName = model.ShopId > 0
@@ -1464,8 +1567,9 @@ namespace ShivTextile.Controllers.api
                         TotalSalesAmount = allSellProducts.Sum(x => x.GrossAmount),
                         TotalDiscountGiven = allSellProducts.Sum(x => x.DiscountAmount),
                         TotalTaxAmount = allSellProducts.Sum(x => x.CGSTAmount + x.SGSTAmount + x.IGSTAmount),
-                        TotalNetAmount = uniqueAllSales.Sum(x =>
-                            allSellProducts.First(p => p.SellId == x.SellId && p.SellType == x.SellType).NetAmount),
+                        TotalNetAmount = normalNetAmount + directNetAmount,
+                        TotalSellingPrice = normalSellingPrice + directSellingPrice,   // ✅ ADDED
+                        TotalTaxableAmount = normalTaxableAmount + directTaxableAmount,   // ✅ ADDED
                         TotalDuesAmount = uniqueAllSales.Sum(x =>
                             allSellProducts.First(p => p.SellId == x.SellId && p.SellType == x.SellType).DuesAmount)
                     };
