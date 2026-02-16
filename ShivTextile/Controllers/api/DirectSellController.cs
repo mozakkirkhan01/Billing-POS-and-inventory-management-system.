@@ -548,6 +548,12 @@ namespace ShivTextile.Controllers.api
                     SellProduct.SellingStatus = 1;
 
                     // *** NEW: Save the EmployeeId for each product ***
+                    if (x1.EmployeeId == null)
+                    {
+                        throw new Exception("EmployeeId cannot be null");
+                    }
+                    SellProduct.EmployeeId = x1.EmployeeId;
+
                     SellProduct.EmployeeId = x1.EmployeeId;
 
                     if (SellProduct.DirectSellProductId == 0)
