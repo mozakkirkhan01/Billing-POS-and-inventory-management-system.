@@ -163,6 +163,11 @@ namespace ShivTextile.Controllers.api
                     SellProduct.GrossAmount = x1.GrossAmount;
                     SellProduct.UpdatedBy = model.EmployeeId;
                     SellProduct.UpdatedDate = DateTime.Now;
+                    if(x1.EmployeeId == null)
+                    {
+                        throw new Exception("Employee User cannot be null");
+                    }
+                    SellProduct.EmployeeId = x1.EmployeeId;
                     SellProduct.SellingStatus = 1;
                     //SellProduct.ProductStockId = x1.ProductStockId;
                     if (SellProduct.DirectSellProductId == 0)
