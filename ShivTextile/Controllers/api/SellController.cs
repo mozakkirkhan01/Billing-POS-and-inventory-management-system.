@@ -175,6 +175,8 @@ namespace ShivTextile.Controllers.api
             public DateTime ReturnDate { get; set; }
             public int SellingStatus { get; set; }
             public int? EmployeeId { get; set; }
+            public string EmployeeName { get; set; }       // ← ADD THIS NEW PROPERTY
+
             public int CreatedBy { get; set; }
             public string ReturnByName { get; set; }
         }
@@ -284,6 +286,8 @@ namespace ShivTextile.Controllers.api
                         SGSTAmount = sellProduct.SGSTAmount,
                         IGSTAmount = sellProduct.IGSTAmount,
                         GrossAmount = sellProduct.GrossAmount,
+                        EmployeeId = sellProduct.EmployeeId,              // ✅ Store the ID
+                        EmployeeName = employees.FirstOrDefault(x => x.EmployeeId == sellProduct.EmployeeId)?.EmployeeName ?? "Unknown", // ✅ Correct // ✅ Store the Name
                         UpdatedDate = sellProduct.UpdatedDate,
                         SellingStatus = (int)sellProduct.SellingStatus,
                         ProductName = product?.ProductName,
@@ -720,8 +724,6 @@ namespace ShivTextile.Controllers.api
 
                     SellProduct.EmployeeId = x1.EmployeeId;
 
-                    SellProduct.EmployeeId = x1.EmployeeId;
-
                     if (SellProduct.SellProductId == 0)
                         dataContext.SellProducts.InsertOnSubmit(SellProduct);
                     dataContext.SubmitChanges();
@@ -1109,8 +1111,9 @@ namespace ShivTextile.Controllers.api
                         TotalSalesAmount = allSellProducts.Sum(x => x.GrossAmount),
                         TotalDiscountGiven = allSellProducts.Sum(x => x.DiscountAmount),
                         TotalTaxAmount = allSellProducts.Sum(x => x.CGSTAmount + x.SGSTAmount + x.IGSTAmount),
-                        TotalNetAmount = uniqueSales.Sum(x =>
-                            allSellProducts.First(p => p.SellId == x.SellId && p.SellType == x.SellType).NetAmount),
+                        TotalNetAmount = allSellProducts.Sum(x => x.GrossAmount),   
+                        //TotalNetAmount = uniqueSales.Sum(x =>
+                        //    allSellProducts.First(p => p.SellId == x.SellId && p.SellType == x.SellType).NetAmount), changes
                         TotalDuesAmount = uniqueSales.Sum(x =>
                             allSellProducts.First(p => p.SellId == x.SellId && p.SellType == x.SellType).DuesAmount)
                     };
