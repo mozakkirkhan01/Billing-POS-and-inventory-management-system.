@@ -183,6 +183,14 @@ namespace ShivTextile.Controllers.api
                     SellProduct.UpdatedDate = DateTime.Now;
                     SellProduct.SellingStatus = 1;
                     SellProduct.ProductStockId = x1.ProductStockId;
+
+                    if (x1.EmployeeId == null)
+                    {
+                        throw new Exception("User Employee cannot be null");
+                    }
+
+                    SellProduct.EmployeeId = x1.EmployeeId;
+
                     if (SellProduct.SellProductId == 0)
                         dataContext.SellProducts.InsertOnSubmit(SellProduct);
                     dataContext.SubmitChanges();
