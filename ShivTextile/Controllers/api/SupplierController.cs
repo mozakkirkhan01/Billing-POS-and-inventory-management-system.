@@ -5,6 +5,7 @@ using System.Dynamic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Text.RegularExpressions;
 using System.Web.Http;
 
 namespace ShivTextile.Controllers.api
@@ -19,7 +20,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from d1 in dataContext.Suppliers
                            where (model.SupplierId == d1.SupplierId || model.SupplierId == 0)
                            && (model.Status == d1.Status || model.Status == 0)
@@ -34,6 +35,11 @@ namespace ShivTextile.Controllers.api
                                d1.MobileNo,
                                d1.Email,
                                d1.FullAddress,
+                               d1.AccountHolderName,
+                               d1.BankName,
+                               d1.AccountNumber,
+                               d1.IFSCCode,
+                               d1.BranchName,
                                d1.Status,
                                StatusName = Enum.GetName(typeof(Status), d1.Status),
                                d1.UpdatedDate,
@@ -56,7 +62,26 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                model.AccountHolderName = model.AccountHolderName?.Trim();
+                model.BankName = model.BankName?.Trim();
+                model.AccountNumber = model.AccountNumber?.Trim();
+                model.IFSCCode = model.IFSCCode?.Trim().ToUpperInvariant();
+                model.BranchName = model.BranchName?.Trim();
+                if ((model.AccountHolderName?.Length ?? 0) > 250 ||
+                    (model.BankName?.Length ?? 0) > 250 ||
+                    (model.AccountNumber?.Length ?? 0) > 50 ||
+                    (model.BranchName?.Length ?? 0) > 250)
+                {
+                    ResponseMessage.Message = "Bank details exceed the allowed field lengths.";
+                    return ResponseMessage;
+                }
+                if (!string.IsNullOrEmpty(model.IFSCCode) &&
+                    !Regex.IsMatch(model.IFSCCode, @"\A[A-Z]{4}0[A-Z0-9]{6}\z"))
+                {
+                    ResponseMessage.Message = "Enter a valid 11-character IFSC code.";
+                    return ResponseMessage;
+                }
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 Supplier Supplier = null;
                 if (model.SupplierId > 0)
                     Supplier = dataContext.Suppliers.Where(x => x.SupplierId == model.SupplierId).First();
@@ -70,6 +95,11 @@ namespace ShivTextile.Controllers.api
                 Supplier.MobileNo = model.MobileNo;
                 Supplier.Email = model.Email;
                 Supplier.FullAddress = model.FullAddress;
+                Supplier.AccountHolderName = model.AccountHolderName;
+                Supplier.BankName = model.BankName;
+                Supplier.AccountNumber = model.AccountNumber;
+                Supplier.IFSCCode = model.IFSCCode;
+                Supplier.BranchName = model.BranchName;
                 Supplier.Status = model.Status;
 
                 if (Supplier.SupplierId == 0)
@@ -94,7 +124,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var Supplier = dataContext.Suppliers.Where(x => x.SupplierId == model.SupplierId).First();
                 dataContext.Suppliers.DeleteOnSubmit(Supplier);
                 dataContext.SubmitChanges();

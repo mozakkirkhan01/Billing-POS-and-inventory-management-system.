@@ -18,7 +18,7 @@ namespace ShivTextile.Controllers.api
         [Route("ShopList")]
         public ExpandoObject ShopList(Shop model)
         {
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             dynamic response = new ExpandoObject();
             try
             {
@@ -44,7 +44,7 @@ namespace ShivTextile.Controllers.api
         [Route("SupplierPaymentDetail")]
         public ExpandoObject SupplierPaymentDetail(Supplier model)
         {
-            ShivDataContext dc = new ShivDataContext();
+            ShimlaDressDataContext dc = new ShimlaDressDataContext();
             dynamic response = new ExpandoObject();
             try
             {
@@ -99,7 +99,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from d1 in dataContext.Purchases
                            join s2 in dataContext.Shops on d1.ShopId equals s2.ShopId
                            join s1 in dataContext.Suppliers on d1.SupplierId equals s1.SupplierId
@@ -148,7 +148,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var purchase = (from d1 in dataContext.Purchases
                                 join s2 in dataContext.Shops on d1.ShopId equals s2.ShopId
                                 join s1 in dataContext.Suppliers on d1.SupplierId equals s1.SupplierId
@@ -264,7 +264,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject SavePurchase(SavePurchaseModel model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             DbTransaction transaction = null;
             bool IsCompleted = false;
             try
@@ -487,7 +487,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject DeletePurchase(Purchase model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             DbTransaction transaction = null;
             bool IsCompleted = false;
             try

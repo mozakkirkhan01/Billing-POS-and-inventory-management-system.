@@ -19,7 +19,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject GRDataReport(GoodsReturnModel model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             try
             {
                 var list = (from gs in dataContext.GrSuppliers
@@ -58,7 +58,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject GRDataDetailReport(GrSupplier model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             try
             {
                 var list = (from g in dataContext.GrProductDetails
@@ -96,7 +96,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject SaveGRBill(GoodsReturnModel model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             DbTransaction transaction = null;
             bool IsCompleted = false;
             try
@@ -184,6 +184,7 @@ namespace ShivTextile.Controllers.api
             public int? SupplierId { get; set; }
             public int GrSupplierId { get; set; }
             public int ShopId { get; set; }
+            public DateTime? GRDate { get; set; }
         }
 
         [HttpPost]
@@ -191,7 +192,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject PrintGoodsReturnList(GoodsReturnModel model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             try
             {
                 var list = (from g in dataContext.GoodsReturns
@@ -265,7 +266,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject GoodsReturnList(GoodsReturnModel model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             try
             {
                 var list = (from g in dataContext.GoodsReturns
@@ -313,7 +314,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject SaveGoodsReturn(GoodsReturnModel model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             DbTransaction transaction = null;
             bool IsCompleted = false;
             try
@@ -348,7 +349,7 @@ namespace ShivTextile.Controllers.api
                     goodsReturn.IGSTAmount = pd1.IGSTAmount;
                     goodsReturn.GrossAmount = pd1.GrossAmount;
                     goodsReturn.ProductStockId = pd1.ProductStockId;
-                    goodsReturn.GRDate = DateTime.Now;
+                    goodsReturn.GRDate = model.GRDate ?? DateTime.Now;
                     goodsReturn.GRBy = model.EmployeeId;
                     if (goodsReturn.GoodsReturnId == 0)
                         dataContext.GoodsReturns.InsertOnSubmit(goodsReturn);

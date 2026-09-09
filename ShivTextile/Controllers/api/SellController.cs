@@ -28,7 +28,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = (from d1 in dataContext.Sells
                             where (model.FromDate.Date <= d1.InvoiceDate.Date)
                             && (model.ToDate.Date >= d1.InvoiceDate.Date)
@@ -85,7 +85,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = (from d1 in dataContext.Sells
                             where (model.FromDate.Date <= d1.InvoiceDate.Date)
                             && (model.ToDate.Date >= d1.InvoiceDate.Date)
@@ -188,7 +188,7 @@ namespace ShivTextile.Controllers.api
             dynamic response = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
                 var employees = dataContext.Employees.ToList();
                 // Helper method to break the list into smaller batches
@@ -381,7 +381,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from d1 in dataContext.Sells
                                //join s1 in dataContext.Shops on d1.ShopId equals s1.ShopId
                                //join s1 in dataContext.Customers on d1.CustomerId equals s1.CustomerId
@@ -440,7 +440,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
                 // Helper method to break the list into smaller batches
                 IEnumerable<List<T>> SplitList<T>(List<T> items, int size = 1000)
@@ -532,7 +532,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var Sell = (from d1 in dataContext.Sells
                                 //join s1 in dataContext.Shops on d1.ShopId equals s1.ShopId
                                 //join s1 in dataContext.Customers on d1.CustomerId equals s1.CustomerId
@@ -624,7 +624,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject SaveSell(SaveSellModel model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             DbTransaction transaction = null;
             bool IsCompleted = false;
             try
@@ -770,7 +770,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject DeleteSell(Sell model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             DbTransaction transaction = null;
             bool IsCompleted = false;
             try
@@ -823,7 +823,7 @@ namespace ShivTextile.Controllers.api
             dynamic response = new ExpandoObject();
             try
             {
-                using (ShivDataContext dataContext = new ShivDataContext())
+                using (ShimlaDressDataContext dataContext = new ShimlaDressDataContext())
                 {
                     DateTime fromDate = model.FromDate.Date;
                     DateTime toDate = model.ToDate.Date.AddDays(1).AddSeconds(-1);
@@ -1013,7 +1013,7 @@ namespace ShivTextile.Controllers.api
             dynamic response = new ExpandoObject();
             try
             {
-                using (ShivDataContext dataContext = new ShivDataContext())
+                using (ShimlaDressDataContext dataContext = new ShimlaDressDataContext())
                 {
                     DateTime fromDate = model.FromDate.Date;
                     DateTime toDate = model.ToDate.Date.AddDays(1).AddSeconds(-1);
@@ -1300,7 +1300,7 @@ namespace ShivTextile.Controllers.api
 
             try
             {
-                using (ShivDataContext dataContext = new ShivDataContext())
+                using (ShimlaDressDataContext dataContext = new ShimlaDressDataContext())
                 {
                     DateTime fromDate = model.FromDate.Date;
                     DateTime toDate = model.ToDate.Date.AddDays(1).AddSeconds(-1);

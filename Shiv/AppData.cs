@@ -29,7 +29,7 @@ namespace Shiv
                 return ms.ToArray();
             }
         }
-        //public static string GenerateStockCode(ShivDataContext dataContext,int ShopId)
+        //public static string GenerateStockCode(ShimlaDressDataContext dataContext,int ShopId)
         //{
         //    int SlNo = 0;
         //    var Productdata = dataContext.ProductStocks.Where(x => x.ShopId == ShopId);
@@ -40,7 +40,7 @@ namespace Shiv
         //    return "PS" + SlNo.ToString("D9");
         //}
 
-        public static string GenerateStockCode(ShivDataContext dataContext, int ShopId)
+        public static string GenerateStockCode(ShimlaDressDataContext dataContext, int ShopId)
         {
             int SlNo = 0;
             IQueryable<ProductStock> Productdata;
@@ -72,7 +72,7 @@ namespace Shiv
         }
 
 
-        public static string GenerateSVStockCode(ShivDataContext dataContext,int ShopId)
+        public static string GenerateSVStockCode(ShimlaDressDataContext dataContext,int ShopId)
         {
             int SlNo = 0;
             var Productdata = dataContext.ProductStocks.Where(x => x.ShopId == ShopId);
@@ -84,7 +84,7 @@ namespace Shiv
             return "PV" + SlNo.ToString("D9");
         }
 
-        public static string GenerateGRCode(ShivDataContext dataContext)
+        public static string GenerateGRCode(ShimlaDressDataContext dataContext)
         {
             int SlNo = 0;
             var data = dataContext.GrSuppliers.OrderByDescending(x => x.GrSupplierId);
@@ -94,7 +94,7 @@ namespace Shiv
             return "GR" + SlNo.ToString("D9");
         }
 
-        public static string GenerateInvoiceCode(ShivDataContext dataContext)
+        public static string GenerateInvoiceCode(ShimlaDressDataContext dataContext)
         {
             int SlNo = 0;
             var data = dataContext.Sells.OrderByDescending(x => x.SellId);
@@ -103,7 +103,7 @@ namespace Shiv
             SlNo += 1;
             return SlNo.ToString();
         }
-        public static string GenerateInvoiceCode2(ShivDataContext dataContext)
+        public static string GenerateInvoiceCode2(ShimlaDressDataContext dataContext)
         {
             int SlNo = 0;
             var data = dataContext.DirectSells.OrderByDescending(x => x.DirectSellId);
@@ -112,7 +112,7 @@ namespace Shiv
             SlNo += 1;
             return SlNo.ToString();
         }
-        public static string GenerateEmployeeCode(ShivDataContext dataContext)
+        public static string GenerateEmployeeCode(ShimlaDressDataContext dataContext)
         {
             int SlNo = 0;
             var data = dataContext.Employees.OrderByDescending(x => x.EmployeeId);
@@ -122,7 +122,7 @@ namespace Shiv
             return "EP" + SlNo.ToString("D6");
         }
 
-        public static string GenerateSTSVCode(ShivDataContext dataContext)
+        public static string GenerateSTSVCode(ShimlaDressDataContext dataContext)
         {
             int SlNo = 0;
             var data = dataContext.TransferToSVs.OrderByDescending(x => x.TransferId);

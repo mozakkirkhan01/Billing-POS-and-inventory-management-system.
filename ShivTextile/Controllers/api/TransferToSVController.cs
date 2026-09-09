@@ -34,7 +34,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 //var transfer = (from d1 in dataContext.TransferToSVs
                 //                where (model.TransferId == d1.TransferId)
                 //                select new
@@ -98,7 +98,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var transfer = (from d1 in dataContext.TransferToSVs
                                 where (model.TransferId == d1.TransferId)
                                 select new
@@ -155,7 +155,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from d1 in dataContext.TransferToSVs
                            where (model.TransferId == d1.TransferId || model.TransferId == 0)
                            orderby d1.TransferId descending
@@ -184,7 +184,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject SaveTransferToSV(TransferToSVModel model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             DbTransaction transaction = null;
             bool IsCompleted = false;
             try

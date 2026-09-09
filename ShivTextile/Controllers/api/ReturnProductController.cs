@@ -32,7 +32,7 @@ namespace ShivTextile.Controllers.api
             dynamic response = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
                 var list = (from s1 in dataContext.ReturnProducts
                             join i1 in dataContext.SellProducts on s1.SellProductId equals i1.SellProductId
@@ -94,7 +94,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject SaveNewSellItem(SaveSellModel model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             DbTransaction transaction = null;
             bool IsCompleted = false;
             try
@@ -295,7 +295,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject SaveReturnProduct(SaveSellModel model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             DbTransaction transaction = null;
             bool IsCompleted = false;
             try
@@ -416,7 +416,7 @@ namespace ShivTextile.Controllers.api
         //{
         //    dynamic response = new ExpandoObject();
         //    DbTransaction transaction = null;
-        //    ShivDataContext dataContext = new ShivDataContext();
+        //    ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
         //    try
         //    {

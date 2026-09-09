@@ -19,7 +19,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from d1 in dataContext.Units
                            join d2 in dataContext.Units on d1.UnitParentId equals d2.UnitId into subParentUnit
                            where (model.UnitId == d1.UnitId || model.UnitId == 0)
@@ -54,7 +54,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 Unit Unit = null;
                 if (model.UnitId > 0)
                     Unit = dataContext.Units.Where(x => x.UnitId == model.UnitId).First();
@@ -87,7 +87,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var Unit = dataContext.Units.Where(x => x.UnitId == model.UnitId).First();
                 dataContext.Units.DeleteOnSubmit(Unit);
                 dataContext.SubmitChanges();

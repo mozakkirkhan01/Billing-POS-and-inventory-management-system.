@@ -31,7 +31,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject HsnList(Product model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             try
             {
                 var list = (from p in dataContext.Products
@@ -57,7 +57,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from d1 in dataContext.ReturnDirectSells
                            join s1 in dataContext.DirectSells on d1.DirectSellId equals s1.DirectSellId
                            where (model.FromDate.Date <= d1.ReturnDate.Date)
@@ -119,7 +119,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from d1 in dataContext.DirectSells
                            join s1 in dataContext.DirectSellProducts on d1.DirectSellId equals s1.DirectSellId
                            where (model.FromDate.Date <= d1.InvoiceDate.Date)
@@ -180,7 +180,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from d1 in dataContext.Sells
                            join s1 in dataContext.SellProducts on d1.SellId equals s1.SellId
                            join s2 in dataContext.ProductStocks on s1.ProductStockId equals s2.ProductStockId
@@ -291,7 +291,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
                 var employees = dataContext.Employees.ToList();
                 // Helper method to break the list into smaller batches
@@ -464,7 +464,7 @@ namespace ShivTextile.Controllers.api
             try
             {
                 List<MergeSellListModel> merges = new List<MergeSellListModel>();
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from d1 in dataContext.ReturnProducts
                            join s1 in dataContext.SellProducts on d1.SellProductId equals s1.SellProductId
                            join s in dataContext.Sells on s1.SellId equals s.SellId
@@ -576,7 +576,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 List<MergeSellListModel> merges = new List<MergeSellListModel>();
                 var list = (from d1 in dataContext.Sells
                                 //join s in dataContext.SellProducts on d1.SellId equals s.SellId
@@ -642,7 +642,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 List<MergeSellListModel> merges = new List<MergeSellListModel>();
                 var list = (from d1 in dataContext.Sells
                                 //join s in dataContext.SellProducts on d1.SellId equals s.SellId
@@ -708,7 +708,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
                 var list = (from d1 in dataContext.DirectSells
                             where (model.FromDate.Date <= d1.InvoiceDate.Date)
@@ -767,7 +767,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from r in dataContext.ReturnProducts
                            join s1 in dataContext.SellProducts on r.SellProductId equals s1.SellProductId
                            join d1 in dataContext.Sells on r.SellId equals d1.SellId
@@ -843,6 +843,7 @@ namespace ShivTextile.Controllers.api
             public int? ShopId { get; set; }
             public Sell GetSell { get; set; }
             public DirectSell GetDirectSell { get; set; }
+            public int? CategoryId { get; set; }   // added
         }
         public class billModel
         {
@@ -853,8 +854,73 @@ namespace ShivTextile.Controllers.api
             public decimal FinalAmount { get; set; }
             public string ShopName { get; set; }
             public string Address { get; set; }
+            public string CategoryName { get; set; }
         }
 
+        //[HttpPost]
+        //[Route("SellDaybookReport")]
+        //public ExpandoObject SellDaybookReport(DateModel model)
+        //{
+        //    dynamic response = new ExpandoObject();
+        //    try
+        //    {
+        //        ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
+
+        //        List<billModel> sell = (from pc in dataContext.Sells
+        //                                join e in dataContext.Employees on pc.CreatedBy equals e.EmployeeId
+        //                                join s in dataContext.Shops on e.ShopId equals s.ShopId
+        //                                where (model.FromDate == null || model.FromDate <= pc.InvoiceDate.Date)
+        //                                && (model.ToDate == null || model.ToDate >= pc.InvoiceDate.Date)
+        //                                && (model.ShopId == null || model.ShopId == s.ShopId)
+        //                                select new billModel
+        //                                {
+        //                                    SellId = pc.SellId,
+        //                                    BillDate = pc.InvoiceDate,
+        //                                    SellAmount = pc.GrandTotal,
+        //                                    DirectSellAmount = 0,
+        //                                    ShopName = s.ShopName,
+        //                                    Address = s.Address
+        //                                }).GroupBy(x => x.SellId).Select(group => group.First()).ToList(); // Select the first element of each group
+
+
+        //        var directSell = (from pc in dataContext.DirectSells
+        //                          join e in dataContext.Employees on pc.CreatedBy equals e.EmployeeId
+        //                          join s in dataContext.Shops on e.ShopId equals s.ShopId
+        //                          where (model.FromDate == null || model.FromDate <= pc.InvoiceDate.Date)
+        //                          && (model.ToDate == null || model.ToDate >= pc.InvoiceDate.Date)
+        //                          && (model.ShopId == null || model.ShopId == s.ShopId)
+        //                          select new billModel
+        //                          {
+        //                              SellId = pc.DirectSellId,
+        //                              BillDate = pc.InvoiceDate,
+        //                              SellAmount = 0,
+        //                              DirectSellAmount = pc.GrandTotal,
+        //                              ShopName = s.ShopName,
+        //                              Address = s.Address
+        //                          }).GroupBy(x => x.SellId).Select(group => group.First()).ToList(); // Select the first element of each group
+
+        //        sell.AddRange(directSell);
+
+        //        sell = sell.GroupBy(x => new { x.BillDate.Date, x.ShopName }).Select(x => new billModel
+        //        {
+        //            BillDate = x.Key.Date,
+        //            ShopName = x.Key.ShopName,
+        //            Address = x.First().Address,
+        //            SellAmount = x.Sum(y => y.SellAmount),
+        //            DirectSellAmount = x.Sum(y => y.DirectSellAmount),
+        //            FinalAmount = x.Sum(y => y.SellAmount) + x.Sum(y => y.DirectSellAmount)
+        //        }).OrderByDescending(x => x.BillDate).ToList();
+
+        //        response.SellDaybookReport = sell;
+
+        //        response.Message = ConstantData.SuccessMessage;
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        response.Message = ex.Message;
+        //    }
+        //    return response;
+        //}
         [HttpPost]
         [Route("SellDaybookReport")]
         public ExpandoObject SellDaybookReport(DateModel model)
@@ -862,55 +928,80 @@ namespace ShivTextile.Controllers.api
             dynamic response = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
-                List<billModel> sell = (from pc in dataContext.Sells
-                                        join e in dataContext.Employees on pc.CreatedBy equals e.EmployeeId
-                                        join s in dataContext.Shops on e.ShopId equals s.ShopId
-                                        where (model.FromDate == null || model.FromDate <= pc.InvoiceDate.Date)
-                                        && (model.ToDate == null || model.ToDate >= pc.InvoiceDate.Date)
-                                        && (model.ShopId == null || model.ShopId == s.ShopId)
-                                        select new billModel
-                                        {
-                                            SellId = pc.SellId,
-                                            BillDate = pc.InvoiceDate,
-                                            SellAmount = pc.GrandTotal,
-                                            DirectSellAmount = 0,
-                                            ShopName = s.ShopName,
-                                            Address = s.Address
-                                        }).GroupBy(x => x.SellId).Select(group => group.First()).ToList(); // Select the first element of each group
-
-
-                var directSell = (from pc in dataContext.DirectSells
-                                  join e in dataContext.Employees on pc.CreatedBy equals e.EmployeeId
-                                  join s in dataContext.Shops on e.ShopId equals s.ShopId
-                                  where (model.FromDate == null || model.FromDate <= pc.InvoiceDate.Date)
-                                  && (model.ToDate == null || model.ToDate >= pc.InvoiceDate.Date)
-                                  && (model.ShopId == null || model.ShopId == s.ShopId)
-                                  select new billModel
-                                  {
-                                      SellId = pc.DirectSellId,
-                                      BillDate = pc.InvoiceDate,
-                                      SellAmount = 0,
-                                      DirectSellAmount = pc.GrandTotal,
-                                      ShopName = s.ShopName,
-                                      Address = s.Address
-                                  }).GroupBy(x => x.SellId).Select(group => group.First()).ToList(); // Select the first element of each group
-
-                sell.AddRange(directSell);
-
-                sell = sell.GroupBy(x => new { x.BillDate.Date, x.ShopName }).Select(x => new billModel
-                {
-                    BillDate = x.Key.Date,
-                    ShopName = x.Key.ShopName,
-                    Address = x.First().Address,
-                    SellAmount = x.Sum(y => y.SellAmount),
-                    DirectSellAmount = x.Sum(y => y.DirectSellAmount),
-                    FinalAmount = x.Sum(y => y.SellAmount) + x.Sum(y => y.DirectSellAmount)
-                }).OrderByDescending(x => x.BillDate).ToList();
+                var sell = (from pc in dataContext.Sells
+                            join e in dataContext.Employees on pc.CreatedBy equals e.EmployeeId
+                            join s in dataContext.Shops on e.ShopId equals s.ShopId
+                            join sp in dataContext.SellProducts on pc.SellId equals sp.SellId
+                            join ps in dataContext.ProductStocks on sp.ProductStockId equals ps.ProductStockId
+                            join p in dataContext.Products on ps.ProductId equals p.ProductId
+                            join c in dataContext.Categories on p.CategoryId equals c.CategoryId
+                            where (model.FromDate == null || model.FromDate <= pc.InvoiceDate.Date)
+                            && (model.ToDate == null || model.ToDate >= pc.InvoiceDate.Date)
+                            && (model.ShopId == null || model.ShopId == s.ShopId)
+                            && (model.CategoryId == null || model.CategoryId == 0 || model.CategoryId == c.CategoryId)
+                            select new
+                            {
+                                pc.InvoiceDate,
+                                s.ShopName,
+                                s.Address,
+                                c.CategoryName,
+                                sp.GrossAmount
+                            }).ToList()
+                            .GroupBy(x => new { x.InvoiceDate.Date, x.ShopName, x.CategoryName })
+                            .Select(g => new billModel
+                            {
+                                BillDate = g.Key.Date,
+                                ShopName = g.Key.ShopName,
+                                CategoryName = g.Key.CategoryName,
+                                Address = g.First().Address,
+                                SellAmount = g.Sum(y => y.GrossAmount),
+                                DirectSellAmount = 0,
+                                FinalAmount = g.Sum(y => y.GrossAmount)
+                            }).OrderByDescending(x => x.BillDate).ToList();
 
                 response.SellDaybookReport = sell;
+                response.Message = ConstantData.SuccessMessage;
+            }
+            catch (Exception ex)
+            {
+                response.Message = ex.Message;
+            }
+            return response;
+        }
 
+        [HttpPost]
+        [Route("CategoryQuantityReport")]
+        public ExpandoObject CategoryQuantityReport(DateModel model)
+        {
+            dynamic response = new ExpandoObject();
+            try
+            {
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
+
+                var list = (from c in dataContext.Categories
+                            select new
+                            {
+                                c.CategoryId,
+                                c.CategoryName,
+                                TotalQuantity = (from p in dataContext.Products
+                                                 join ps in dataContext.ProductStocks on p.ProductId equals ps.ProductId
+                                                 join sp in dataContext.SellProducts on ps.ProductStockId equals sp.ProductStockId
+                                                 join s in dataContext.Sells on sp.SellId equals s.SellId
+                                                 join e in dataContext.Employees on s.CreatedBy equals e.EmployeeId
+                                                 where p.CategoryId == c.CategoryId
+                                                 && (model.FromDate == null || model.FromDate <= s.InvoiceDate.Date)
+                                                 && (model.ToDate == null || model.ToDate >= s.InvoiceDate.Date)
+                                                 && (model.ShopId == null || model.ShopId == e.ShopId)
+                                                 select (decimal?)sp.Quantity).Sum() ?? 0
+                            }).ToList();
+
+                response.TopCategories = list.OrderByDescending(x => x.TotalQuantity).Take(5).ToList();
+                response.BottomCategories = list.OrderBy(x => x.TotalQuantity).Take(5).ToList();
+                response.BottomCategoriesExcludingZero = list.Where(x => x.TotalQuantity > 0)
+                                                               .OrderBy(x => x.TotalQuantity)
+                                                               .Take(5).ToList();   // added
                 response.Message = ConstantData.SuccessMessage;
             }
             catch (Exception ex)

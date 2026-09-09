@@ -39,7 +39,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
                 var list = (from d1 in dataContext.DirectSells
                                 //join s1 in dataContext.Shops on d1.ShopId equals s1.ShopId
@@ -114,7 +114,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
                 var list = (from d1 in dataContext.DirectSells
                                 //join s1 in dataContext.Shops on d1.ShopId equals s1.ShopId
@@ -188,7 +188,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = (from d1 in dataContext.DirectSells
                             where (model.FromDate.Value.Date <= d1.InvoiceDate.Date)
                             && (model.ToDate.Value.Date >= d1.InvoiceDate.Date)
@@ -249,7 +249,7 @@ namespace ShivTextile.Controllers.api
             dynamic response = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
                 var list = (from p1 in dataContext.DirectSellProducts
                             join s2 in dataContext.DirectSells on p1.DirectSellId equals s2.DirectSellId
@@ -296,7 +296,7 @@ namespace ShivTextile.Controllers.api
             dynamic response = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
                 var list = (from p1 in dataContext.DirectSellProducts
                             join s2 in dataContext.DirectSells on p1.DirectSellId equals s2.DirectSellId
@@ -350,7 +350,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var DirectSell = (from d1 in dataContext.DirectSells
                                       //join s1 in dataContext.Customers on d1.CustomerId equals s1.CustomerId
                                   where (model.DirectSellId == d1.DirectSellId)
@@ -430,7 +430,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from d1 in dataContext.DirectSells
                            where (model.DirectSellId == d1.DirectSellId || model.DirectSellId == 0)
                            && (model.FromDate <= d1.InvoiceDate.Date || model.FromDate == null)
@@ -472,7 +472,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject SaveDirectSell(SaveSellModel model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             DbTransaction transaction = null;
             bool IsCompleted = false;
             try

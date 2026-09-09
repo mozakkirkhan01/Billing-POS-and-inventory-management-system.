@@ -72,7 +72,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
                 // Helper method to break the list into smaller batches
                 IEnumerable<List<T>> SplitList<T>(List<T> items, int size = 1000)
@@ -182,7 +182,7 @@ namespace ShivTextile.Controllers.api
         //    dynamic ResponseMessage = new ExpandoObject();
         //    try
         //    {
-        //        using (var dataContext = new ShivDataContext())
+        //        using (var dataContext = new ShimlaDressDataContext())
         //        {
         //            var query = dataContext.Products.AsQueryable();
 
@@ -266,7 +266,7 @@ namespace ShivTextile.Controllers.api
         //    dynamic ResponseMessage = new ExpandoObject();
         //    try
         //    {
-        //        using (var dataContext = new ShivDataContext())
+        //        using (var dataContext = new ShimlaDressDataContext())
         //        {
         //            // Add this using statement at the top of your file if not already present:
         //            // using System.Data.Entity;
@@ -337,7 +337,7 @@ namespace ShivTextile.Controllers.api
         //    dynamic ResponseMessage = new ExpandoObject();
         //    try
         //    {
-        //        using (var dataContext = new ShivDataContext())
+        //        using (var dataContext = new ShimlaDressDataContext())
         //        {
         //            var baseQuery = from p in dataContext.Products
         //                            join c in dataContext.Categories on p.CategoryId equals c.CategoryId
@@ -442,7 +442,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
                 // 1. Filter + search + limit result
                 var query = dataContext.Products
@@ -519,7 +519,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 Product Product = null;
                 if (model.ProductId > 0)
                     Product = dataContext.Products.Where(x => x.ProductId == model.ProductId).First();
@@ -560,7 +560,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var Product = dataContext.Products.Where(x => x.ProductId == model.ProductId).First();
                 dataContext.Products.DeleteOnSubmit(Product);
                 dataContext.SubmitChanges();

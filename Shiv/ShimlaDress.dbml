@@ -1,5 +1,16 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="ShivTextile" Class="ShivDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=Akash\SQLEXPRESS;Initial Catalog=ShivTextile;Persist Security Info=True;User ID=sa" SettingsObjectName="Shiv.Properties.Settings" SettingsPropertyName="ShivTextileConnectionString1" Provider="System.Data.SqlClient" />
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="ShimlaDressCollection" Class="ShimlaDressDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=FAIZ-AOF\SQLEXPRESS01;Initial Catalog=ShimlaDressCollection;User ID=sa" SettingsObjectName="Shiv.Properties.Settings" SettingsPropertyName="ShimlaDressCollectionConnectionString1" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Category" Member="Categories">
+    <Type Name="Category">
+      <Column Name="CategoryId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ItemType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CategoryName" Type="System.String" DbType="NVarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="Status" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="Category_OfflineProduct" Member="OfflineProducts" ThisKey="CategoryId" OtherKey="CategoryId" Type="OfflineProduct" />
+      <Association Name="Category_Product" Member="Products" ThisKey="CategoryId" OtherKey="CategoryId" Type="Product" />
+    </Type>
+  </Table>
   <Table Name="dbo.Unit" Member="Units">
     <Type Name="Unit">
       <Column Name="UnitId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
@@ -12,17 +23,6 @@
       <Association Name="Unit_OfflineProduct" Member="OfflineProducts" ThisKey="UnitId" OtherKey="UnitId" Type="OfflineProduct" />
       <Association Name="Unit_Product" Member="Products" ThisKey="UnitId" OtherKey="UnitId" Type="Product" />
       <Association Name="Unit_Unit" Member="Unit1" ThisKey="UnitParentId" OtherKey="UnitId" Type="Unit" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Category" Member="Categories">
-    <Type Name="Category">
-      <Column Name="CategoryId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="ItemType" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CategoryName" Type="System.String" DbType="NVarChar(150) NOT NULL" CanBeNull="false" />
-      <Column Name="Status" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
-      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Association Name="Category_OfflineProduct" Member="OfflineProducts" ThisKey="CategoryId" OtherKey="CategoryId" Type="OfflineProduct" />
-      <Association Name="Category_Product" Member="Products" ThisKey="CategoryId" OtherKey="CategoryId" Type="Product" />
     </Type>
   </Table>
   <Table Name="dbo.Customer" Member="Customers">
@@ -531,6 +531,11 @@
       <Column Name="MobileNo" Type="System.String" DbType="NVarChar(15) NOT NULL" CanBeNull="false" />
       <Column Name="Email" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
       <Column Name="FullAddress" Type="System.String" DbType="NVarChar(350)" CanBeNull="true" />
+      <Column Name="AccountHolderName" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="BankName" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="AccountNumber" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="IFSCCode" Type="System.String" DbType="NVarChar(11)" CanBeNull="true" />
+      <Column Name="BranchName" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
       <Column Name="Status" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
       <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
       <Association Name="Supplier_GoodsReturn" Member="GoodsReturns" ThisKey="SupplierId" OtherKey="SupplierId" Type="GoodsReturn" />

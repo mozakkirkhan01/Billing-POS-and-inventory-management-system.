@@ -20,7 +20,7 @@ namespace ShivTextile.Controllers.api
         {
             try
             {
-                using (var context = new ShivDataContext())
+                using (var context = new ShimlaDressDataContext())
                 {
                     var productStockQuery = context.ProductStocks
                         .Select(ps => new
@@ -93,7 +93,7 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
     dynamic ResponseMessage = new ExpandoObject();
     try
     {
-        ShivDataContext dataContext = new ShivDataContext();
+        ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
         dataContext.CommandTimeout = 60;
         DataLoadOptions loadOptions = new DataLoadOptions();
         loadOptions.LoadWith<ProductStock>(p1 => p1.Product);
@@ -177,7 +177,7 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 dataContext.CommandTimeout = 60;
                 DataLoadOptions loadOptions = new DataLoadOptions();
                 loadOptions.LoadWith<ProductStock>(p1 => p1.Product);
@@ -239,7 +239,7 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                using (var dataContext = new ShivDataContext())
+                using (var dataContext = new ShimlaDressDataContext())
                 {
                     dataContext.CommandTimeout = 60;
 
@@ -311,7 +311,7 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var purchase = (from p1 in dataContext.ProductStocks
                                 join d1 in dataContext.Products on p1.ProductId equals d1.ProductId
                                 join c1 in dataContext.Categories on d1.CategoryId equals c1.CategoryId
@@ -463,7 +463,7 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
         //    dynamic ResponseMessage = new ExpandoObject();
         //    try
         //    {
-        //        ShivDataContext dataContext = new ShivDataContext();
+        //        ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
         //        int pageSize = model.PageSize > 0 ? model.PageSize : 50; // Default page size
         //        int pageNumber = model.PageNumber > 0 ? model.PageNumber : 1;
 
@@ -495,7 +495,7 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
         //        int pageNumber = model.PageNumber ?? 1; // Default to page 1
         //        int pageSize = model.PageSize ?? 50;   // Default to 50 records per page
 
-        //        ShivDataContext dataContext = new ShivDataContext();
+        //        ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
         //        // Filter product stocks and apply pagination
         //        var productStocksQuery = dataContext.ProductStocks
@@ -555,7 +555,7 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
             try
             {
 
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var productStocks = dataContext.ProductStocks.Where(x => x.StockCode == model.StockCode && x.Quantity > 0).ToList();
                 var products = dataContext.Products.ToList();
                 var categories = dataContext.Categories.ToList();
@@ -638,7 +638,7 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                using (ShivDataContext dataContext = new ShivDataContext())
+                using (ShimlaDressDataContext dataContext = new ShimlaDressDataContext())
                 {
                     // Optimized query for index utilization
                     var productStockList = (from p1 in dataContext.ProductStocks
@@ -715,7 +715,7 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                using (ShivDataContext dataContext = new ShivDataContext())
+                using (ShimlaDressDataContext dataContext = new ShimlaDressDataContext())
                 {
                     // Optimized query for index utilization
                     var productStockList = (from p1 in dataContext.ProductStocks
@@ -780,7 +780,7 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                using (ShivDataContext dataContext = new ShivDataContext())
+                using (ShimlaDressDataContext dataContext = new ShimlaDressDataContext())
                 {
                     // Optimized query for index utilization
                     var productStockList = (from p1 in dataContext.ProductStocks
@@ -839,7 +839,7 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
         //    dynamic ResponseMessage = new ExpandoObject();
         //    try
         //    {
-        //        ShivDataContext dataContext = new ShivDataContext();
+        //        ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
 
         //        var productStocks = dataContext.ProductStocks.Where(x => x.Quantity > 0).ToList();
         //        var products = dataContext.Products.ToList();
@@ -923,7 +923,7 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
             try
             {
                 model.StockCode = model.StockCode.ToLower();
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = (from p1 in dataContext.ProductStocks
                             join d1 in dataContext.Products on p1.ProductId equals d1.ProductId
                             join c1 in dataContext.Categories on d1.CategoryId equals c1.CategoryId
@@ -971,7 +971,7 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from p1 in dataContext.ProductStocks
                            join s2 in dataContext.Shops on p1.ShopId equals s2.ShopId
                            //join d1 in dataContext.Products on p1.ProductId equals d1.ProductId
@@ -1023,7 +1023,7 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
         //    dynamic ResponseMessage = new ExpandoObject();
         //    try
         //    {
-        //        ShivDataContext dataContext = new ShivDataContext();
+        //        ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
         //        ProductStock ProductStock = null;
         //        if (model.ProductStockId > 0)
         //            ProductStock = dataContext.ProductStocks.Where(x => x.ProductStockId == model.ProductStockId).First();

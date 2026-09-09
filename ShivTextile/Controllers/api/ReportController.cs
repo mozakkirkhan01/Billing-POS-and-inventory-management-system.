@@ -26,7 +26,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 ProductDataSet ds = new ProductDataSet();
                 DataTable barcodeDataTable = ds.Command;
                 var productStocks = (from p1 in dataContext.ProductStocks

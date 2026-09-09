@@ -75,10 +75,10 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
-    <Compile Include="Shiv.designer.cs">
+    <Compile Include="ShimlaDress.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>Shiv.dbml</DependentUpon>
+      <DependentUpon>ShimlaDress.dbml</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -122,13 +122,13 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-    <None Include="Shiv.dbml">
+    <None Include="ShimlaDress.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>Shiv.designer.cs</LastGenOutput>
+      <LastGenOutput>ShimlaDress.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
-    <None Include="Shiv.dbml.layout">
-      <DependentUpon>Shiv.dbml</DependentUpon>
+    <None Include="ShimlaDress.dbml.layout">
+      <DependentUpon>ShimlaDress.dbml</DependentUpon>
     </None>
   </ItemGroup>
   <ItemGroup>

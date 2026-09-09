@@ -73,7 +73,7 @@ namespace ShivTextile.Controllers
                 }
 
                 // Step 5: Process the barcode data
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 ProductDataSet ds = new ProductDataSet();
                 DataTable barcodeDataTable = ds.Command;
 
@@ -83,8 +83,8 @@ namespace ShivTextile.Controllers
                     for (var i = 0; i < x.PrintQuantity; i++)
                     {
                         var bRow = barcodeDataTable.NewRow();
-                        bRow["ShopName"] = "SHIV TEXTILES";
-                        bRow["Address"] = "Near Chandra Cinema, Chas";
+                        bRow["ShopName"] = "SHIMLA DRESS COLLECTION";
+                        bRow["Address"] = "Meghdoot Market, Phusro";
                         bRow["ProductName"] = x.ProductName;
                         //bRow["CategoryName"] = x.CategoryName;
                         bRow["SizeName"] = x.SizeName;
@@ -166,7 +166,7 @@ namespace ShivTextile.Controllers
                 }
 
                 // Step 5: Process the barcode data
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 ProductDataSet ds = new ProductDataSet();
                 DataTable barcodeDataTable = ds.Command;
 
@@ -176,8 +176,8 @@ namespace ShivTextile.Controllers
                     for (var i = 0; i < x.PrintQuantity; i++)
                     {
                         var bRow = barcodeDataTable.NewRow();
-                        bRow["ShopName"] = "SHIV TEXTILES";
-                        bRow["Address"] = "Near Chandra Cinema, Chas";
+                        bRow["ShopName"] = "SHIMLA DRESS COLLECTION";
+                        bRow["Address"] = "Meghdoot Market, Phusro";
                         bRow["ProductName"] = x.ProductName;
                         //bRow["CategoryName"] = x.CategoryName;
                         bRow["SizeName"] = x.SizeName;
@@ -234,7 +234,7 @@ namespace ShivTextile.Controllers
         //        var decryptData = CryptoJs.Decrypt(AppData.RestoreSpecialCharacter(id), CryptoJs.key, CryptoJs.iv);
         //        List<BarcodeFinalModel> model = JsonConvert.DeserializeObject<List<BarcodeFinalModel>>(decryptData);
 
-        //        ShivDataContext dataContext = new ShivDataContext();
+        //        ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
         //        ProductDataSet ds = new ProductDataSet();
         //        DataTable barcodeDataTable = ds.Command;
 
@@ -289,7 +289,7 @@ namespace ShivTextile.Controllers
         {
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 ReturnDataSet ds = new ReturnDataSet();
                 DataTable shopDataTable = ds.Shop;
                 DataTable supplierDataTable = ds.SupplierDetail;
@@ -416,9 +416,9 @@ namespace ShivTextile.Controllers
             try
             {
                 var list = id.Split('-').ToList();
-                var ids = list[0].Split('_').ToList();
-                var Qty = list[1].Split('_').ToList();
-                ShivDataContext dataContext = new ShivDataContext();
+                var ids = list[0].Split('_').Where(s => !string.IsNullOrWhiteSpace(s)).ToList();
+                var Qty = list[1].Split('_').Where(s => !string.IsNullOrWhiteSpace(s)).ToList();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 ProductDataSet ds = new ProductDataSet();
                 DataTable barcodeDataTable = ds.Command;
                 int j = 0;
@@ -488,11 +488,14 @@ namespace ShivTextile.Controllers
                 Response.AddHeader("content-length", ms.Length.ToString());
                 Response.BinaryWrite(AppData.ReadFully(ms));
                 Response.End();
-
             }
             catch (Exception ex)
             {
-                ViewBag.Message = ex.Message;
+                Response.Clear();
+                Response.ContentType = "text/plain";
+                Response.Write("Error generating barcode PDF: " + ex.Message);
+                Response.End();
+                return null;
             }
             return View();
         }
@@ -501,9 +504,9 @@ namespace ShivTextile.Controllers
             try
             {
                 var list = id.Split('-').ToList();
-                var ids = list[0].Split('_').ToList();
-                var Qty = list[1].Split('_').ToList();
-                ShivDataContext dataContext = new ShivDataContext();
+                var ids = list[0].Split('_').Where(s => !string.IsNullOrWhiteSpace(s)).ToList();
+                var Qty = list[1].Split('_').Where(s => !string.IsNullOrWhiteSpace(s)).ToList();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 ProductDataSet ds = new ProductDataSet();
                 DataTable barcodeDataTable = ds.Command;
                 DataTable shopDataTable = ds.Shop;
@@ -608,7 +611,7 @@ namespace ShivTextile.Controllers
         {
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 SellDataSet ds = new SellDataSet();
                 DataTable shopDataTable = ds.Shop;
                 DataTable sellDataTable = ds.Sell;
@@ -738,7 +741,7 @@ namespace ShivTextile.Controllers
         {
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 SqlConnection connection = new SqlConnection(dataContext.Connection.ConnectionString);
                 var sell = dataContext.DirectSells.First(x => x.DirectSellId == Convert.ToInt32(id));
                 //List<string> productStockIds = dataContext.SellProducts.Where(x => x.SellId == sell.SellId).Select(x => x.ProductStockId.ToString()).ToList();
@@ -797,7 +800,7 @@ namespace ShivTextile.Controllers
         {
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 SellDataSet ds = new SellDataSet();
                 DataTable shopDataTable = ds.Shop;
                 DataTable sellDataTable = ds.Sell;
@@ -967,7 +970,7 @@ namespace ShivTextile.Controllers
         {
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 SellDataSet ds = new SellDataSet();
                 DataTable shopDataTable = ds.Shop;
                 DataTable sellDataTable = ds.Sell;
@@ -1170,7 +1173,7 @@ namespace ShivTextile.Controllers
         {
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 SqlConnection connection = new SqlConnection(dataContext.Connection.ConnectionString);
                 var sell = dataContext.Sells.First(x => x.SellId == Convert.ToInt32(id));
                 var returnItem = dataContext.ReturnProducts.First(x => x.NewSellId == Convert.ToInt32(id));
@@ -1338,7 +1341,7 @@ namespace ShivTextile.Controllers
         {
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 SellDataSet ds = new SellDataSet();
                 DataTable shopDataTable = ds.Shop;
                 DataTable sellDataTable = ds.Sell;
@@ -1483,7 +1486,7 @@ namespace ShivTextile.Controllers
         {
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 SqlConnection connection = new SqlConnection(dataContext.Connection.ConnectionString);
                 var sell = dataContext.Sells.First(x => x.SellId == Convert.ToInt32(id));
                 List<string> productStockIds = dataContext.SellProducts.Where(x => x.SellId == sell.SellId).Select(x => x.ProductStockId.ToString()).ToList();

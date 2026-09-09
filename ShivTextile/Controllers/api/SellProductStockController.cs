@@ -8,12 +8,12 @@ namespace ShivTextile.Controllers.api
     [RoutePrefix("api/sellProductStock")]
     public class SellProductStockController : ApiController
     {
-        private ShivDataContext _context;
+        private ShimlaDressDataContext _context;
 
         // Constructor to initialize the LINQ to SQL DataContext
         public SellProductStockController()
         {
-            _context = new ShivDataContext(); // Replace with your actual context if necessary
+            _context = new ShimlaDressDataContext(); // Replace with your actual context if necessary
         }
 
         // Endpoint to get the list of product stocks based on search term

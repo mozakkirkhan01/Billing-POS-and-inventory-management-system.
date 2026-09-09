@@ -20,7 +20,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
              {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from d1 in dataContext.Employees
                            where (model.EmployeeId == d1.EmployeeId || model.EmployeeId == 0)
                            &&(model.ShopId == d1.ShopId || model.ShopId == null )
@@ -65,7 +65,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 Employee Employee = null;
                 if (model.EmployeeId > 0)
                     Employee = dataContext.Employees.Where(x => x.EmployeeId == model.EmployeeId).First();
@@ -109,7 +109,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var Employee = dataContext.Employees.Where(x => x.EmployeeId == model.EmployeeId).First();
                 dataContext.Employees.DeleteOnSubmit(Employee);
                 dataContext.SubmitChanges();
@@ -132,7 +132,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 Employee Employee = dataContext.Employees.Where(x => x.EmployeeId == model.Id).First();
                 if (CryptoEngine.Encrypt(model.CurrentPassword) != Employee.LoginPassword)
                     throw new Exception("Invalid Current password!!");
@@ -153,7 +153,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject EmployeeLogin(Employee model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dataContext = new ShivDataContext();
+            ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
             LoginLog loginLog = new LoginLog();
             try
             {

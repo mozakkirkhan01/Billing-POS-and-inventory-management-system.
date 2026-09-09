@@ -21,7 +21,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from d1 in dataContext.Suppliers
 
                            orderby d1.SupplierId descending
@@ -55,7 +55,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject PartyPaymentList()
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dc = new ShivDataContext();
+            ShimlaDressDataContext dc = new ShimlaDressDataContext();
             try
             {
                 //var list = (from p in dc.Purchases
@@ -88,7 +88,7 @@ namespace ShivTextile.Controllers.api
                                 TotalPurchase = subPurchases.Any() ? subPurchases.Sum(x => x.GrandTotal) : 0,
 
                                 TotalPaid = subSupplierPayments.Any() ? subSupplierPayments.Sum(s => s.TotalAmount) : 0,
-                               // TotalDue = grp.Sum(x => x.p.GrandTotal) - grp.Sum(x => x.s.TotalAmount)
+                                // TotalDue = grp.Sum(x => x.p.GrandTotal) - grp.Sum(x => x.s.TotalAmount)
                             }).ToList();
 
                 response.PartyPaymentList = list;
@@ -126,7 +126,7 @@ namespace ShivTextile.Controllers.api
             dynamic response = new ExpandoObject();
             try
             {
-                ShivDataContext dc = new ShivDataContext();
+                ShimlaDressDataContext dc = new ShimlaDressDataContext();
 
                 var SupplierPayment = (from s in dc.SupplierPayments
                                        join s1 in dc.Suppliers
@@ -197,13 +197,50 @@ namespace ShivTextile.Controllers.api
             return response;
         }
 
+        // GR (Goods Return) history for a supplier: every return transaction
+        // (GrSupplier header row) raised against that supplier, so the
+        // Supplier Payment Detail page can show how much stock/amount has
+        // been returned to them alongside how much has been paid.
+        [HttpPost]
+        [Route("SupplierGRHistory")]
+        public ExpandoObject SupplierGRHistory(Supplier model)
+        {
+            dynamic response = new ExpandoObject();
+            try
+            {
+                ShimlaDressDataContext dc = new ShimlaDressDataContext();
+
+                var list = (from g in dc.GrSuppliers
+                            where (model.SupplierId == g.SupplierId || model.SupplierId == 0)
+                            orderby g.GrDate descending
+                            select new
+                            {
+                                g.GrSupplierId,
+                                g.SupplierId,
+                                g.GrCode,
+                                g.GrDate,
+                                g.TotalQuantity,
+                                g.TotalTaxableAmount,
+                                g.TotalGSTAmount,
+                                g.TotalAmount
+                            }).ToList();
+
+                response.SupplierGRHistory = list;
+                response.Message = ConstantData.SuccessMessage;
+            }
+            catch (Exception ex)
+            {
+                response.Message = ex.Message;
+            }
+            return response;
+        }
 
         [HttpPost]
         [Route("SupplierPaymentList")]
         public ExpandoObject SupplierPaymentList(SupplierPayment model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dc = new ShivDataContext();
+            ShimlaDressDataContext dc = new ShimlaDressDataContext();
             try
             {
                 var list = (from s in dc.SupplierPayments
@@ -244,7 +281,7 @@ namespace ShivTextile.Controllers.api
         public ExpandoObject SaveSupplierPayment(SupplierPayment model)
         {
             dynamic response = new ExpandoObject();
-            ShivDataContext dc = new ShivDataContext();
+            ShimlaDressDataContext dc = new ShimlaDressDataContext();
             try
             {
                 SupplierPayment payment = null;

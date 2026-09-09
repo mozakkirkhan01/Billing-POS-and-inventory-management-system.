@@ -19,7 +19,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from d1 in dataContext.Heads
                            where (model.HeadId == d1.HeadId || model.HeadId == 0)
                            && (model.Status == d1.Status || model.Status == 0)
@@ -49,7 +49,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 Head Head = null;
                 if (model.HeadId > 0)
                     Head = dataContext.Heads.Where(x => x.HeadId == model.HeadId).First();
@@ -80,7 +80,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var Head = dataContext.Heads.Where(x => x.HeadId == model.HeadId).First();
                 dataContext.Heads.DeleteOnSubmit(Head);
                 dataContext.SubmitChanges();

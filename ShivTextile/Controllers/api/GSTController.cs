@@ -19,7 +19,7 @@ namespace ShivTextile.Controllers.api
             dynamic ResponseMessage = new ExpandoObject();
             try
             {
-                ShivDataContext dataContext = new ShivDataContext();
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
                 var list = from d1 in dataContext.GSTs
                            where (model.GSTId == d1.GSTId || model.GSTId == 0)
                            && (model.Status == d1.Status || model.Status == 0)
@@ -50,7 +50,7 @@ namespace ShivTextile.Controllers.api
         //    dynamic ResponseMessage = new ExpandoObject();
         //    try
         //    {
-        //        ShivDataContext dataContext = new ShivDataContext();
+        //        ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
         //        GST GST = null;
         //        if (model.GSTId > 0)
         //            GST = dataContext.GSTs.Where(x => x.GSTId == model.GSTId).First();
@@ -82,7 +82,7 @@ namespace ShivTextile.Controllers.api
         //    dynamic ResponseMessage = new ExpandoObject();
         //    try
         //    {
-        //        ShivDataContext dataContext = new ShivDataContext();
+        //        ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
         //        var GST = dataContext.GSTs.Where(x => x.GSTId == model.GSTId).First();
         //        dataContext.GSTs.DeleteOnSubmit(GST);
         //        dataContext.SubmitChanges();
