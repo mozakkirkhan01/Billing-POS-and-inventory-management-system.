@@ -855,6 +855,7 @@ namespace ShivTextile.Controllers.api
             public string ShopName { get; set; }
             public string Address { get; set; }
             public string CategoryName { get; set; }
+            public decimal Quantity { get; set; }
         }
 
         //[HttpPost]
@@ -947,7 +948,8 @@ namespace ShivTextile.Controllers.api
                                 s.ShopName,
                                 s.Address,
                                 c.CategoryName,
-                                sp.GrossAmount
+                                sp.GrossAmount,
+                                sp.Quantity,
                             }).ToList()
                             .GroupBy(x => new { x.InvoiceDate.Date, x.ShopName, x.CategoryName })
                             .Select(g => new billModel
@@ -958,7 +960,8 @@ namespace ShivTextile.Controllers.api
                                 Address = g.First().Address,
                                 SellAmount = g.Sum(y => y.GrossAmount),
                                 DirectSellAmount = 0,
-                                FinalAmount = g.Sum(y => y.GrossAmount)
+                                FinalAmount = g.Sum(y => y.GrossAmount),
+                                Quantity = g.Sum(y => y.Quantity)
                             }).OrderByDescending(x => x.BillDate).ToList();
 
                 response.SellDaybookReport = sell;

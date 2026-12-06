@@ -1015,6 +1015,63 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
             }
             return ResponseMessage;
         }
+        [HttpPost]
+        [Route("GetProductStockByExactCode")]
+        public ExpandoObject GetProductStockByExactCode(ProductStockInputModel model)
+        {
+            dynamic ResponseMessage = new ExpandoObject();
+            try
+            {
+                using (ShimlaDressDataContext dataContext = new ShimlaDressDataContext())
+                {
+                    var stock = (from p1 in dataContext.ProductStocks
+                                 join p in dataContext.Products on p1.ProductId equals p.ProductId
+                                 join c in dataContext.Categories on p.CategoryId equals c.CategoryId
+                                 join s in dataContext.Sizes on p1.SizeId equals s.SizeId
+                                 join u in dataContext.Units on p.UnitId equals u.UnitId
+                                 join sp in dataContext.Shops on p1.ShopId equals sp.ShopId into shopJoin
+                                 from s1 in shopJoin.DefaultIfEmpty()
+                                 where p1.StockCode == model.SearchProduct
+                                 select new StockModel
+                                 {
+                                     ProductName = p.ProductName,
+                                     ProductId = p1.ProductId,
+                                     ProductStockId = p1.ProductStockId,
+                                     StockCode = p1.StockCode,
+                                     SellingPrice = p1.SellingPrice,
+                                     CostPrice = p1.CostPrice,
+                                     MRP = p1.MRP,
+                                     Quantity = p1.Quantity,
+                                     UnitId = p.UnitId,
+                                     UnitName = u.UnitName,
+                                     DiscountPercentage = p.DiscountPercentage,
+                                     SizeId = s.SizeId,
+                                     SizeName = s.SizeName,
+                                     CategoryId = c.CategoryId,
+                                     CategoryName = c.CategoryName,
+                                     ShopId = p1.ShopId,
+                                     ShopName = s1.ShopName,
+                                     ItemType = c.ItemType,
+                                     NetAmount = p1.SellingPrice - (p1.SellingPrice * (p.DiscountPercentage > 0 ? p.DiscountPercentage : 0m) / 100)
+                                 }).FirstOrDefault();
+
+                    if (stock == null)
+                    {
+                        ResponseMessage.Message = "No stock found for this code.";
+                    }
+                    else
+                    {
+                        ResponseMessage.ProductStock = stock;
+                        ResponseMessage.Message = ConstantData.SuccessMessage;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ResponseMessage.Message = $"Error: {ex.Message}";
+            }
+            return ResponseMessage;
+        }
 
         //[HttpPost]
         //[Route("saveProductStock")]

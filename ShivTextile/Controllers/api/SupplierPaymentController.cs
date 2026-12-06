@@ -248,7 +248,7 @@ namespace ShivTextile.Controllers.api
                             on s.SupplierId equals s1.SupplierId
                             where (model.SupplierId == s.SupplierId || model.SupplierId == 0)
 
-                            orderby s.PaymentDate descending
+                            orderby s1.CompanyName ascending, s.PaymentDate descending
                             select new
                             {
                                 s.SupplierPaymentId,
