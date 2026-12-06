@@ -431,6 +431,7 @@ namespace ShivTextile.Controllers.api
             public DateTime? ToDate { get; set; }
             public int SellId { get; set; }
             public int? ShopId { get; set; }
+            public string Status { get; set; }
         }
 
         [HttpPost]
@@ -509,8 +510,18 @@ namespace ShivTextile.Controllers.api
                     CreatedName = employees.FirstOrDefault(x => x.EmployeeId == d1.CreatedBy)?.EmployeeName,
                     SellsName = employees.FirstOrDefault(x => x.EmployeeId == d1.EmployeeId)?.EmployeeName,
                     OldSellId = returnProductsBySellId.FirstOrDefault(rp => rp.SellId == d1.SellId)?.SellId ?? 0,
-                    NewSellId = returnProductsByNewSellId.FirstOrDefault(rp => rp.NewSellId == d1.SellId)?.NewSellId ?? 0
+                    NewSellId = returnProductsByNewSellId.FirstOrDefault(rp => rp.NewSellId == d1.SellId)?.NewSellId ?? 0,
+                    StatusName = returnProductsBySellId.Any(rp => rp.SellId == d1.SellId)
+                        ? "Return"
+                        : returnProductsByNewSellId.Any(rp => rp.NewSellId == d1.SellId)
+                            ? "New"
+                            : "Normal"
                 }).OrderByDescending(d1 => d1.SellId).ToList();
+
+                if (!string.IsNullOrWhiteSpace(model.Status))
+                {
+                    list = list.Where(x => string.Equals(x.StatusName, model.Status.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
+                }
 
                 // Assign to ResponseMessage
                 ResponseMessage.SellList = list;
