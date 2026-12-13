@@ -87,74 +87,74 @@ namespace ShivTextile.Controllers.api
         }
 
         [HttpPost]
-[Route("OnlyProductStockList")]
-public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
-{
-    dynamic ResponseMessage = new ExpandoObject();
-    try
-    {
-        ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
-        dataContext.CommandTimeout = 60;
-        DataLoadOptions loadOptions = new DataLoadOptions();
-        loadOptions.LoadWith<ProductStock>(p1 => p1.Product);
-        loadOptions.LoadWith<Product>(d1 => d1.Category);
-        loadOptions.LoadWith<ProductStock>(p1 => p1.Shop);
-        loadOptions.LoadWith<ProductStock>(p1 => p1.Size);
-        loadOptions.LoadWith<Product>(d1 => d1.Unit);
-        loadOptions.LoadWith<PurchaseProduct>(p => p.Purchase);
-        loadOptions.LoadWith<Purchase>(p2 => p2.Supplier);
-        dataContext.LoadOptions = loadOptions;
+        [Route("OnlyProductStockList")]
+        public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
+        {
+            dynamic ResponseMessage = new ExpandoObject();
+            try
+            {
+                ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
+                dataContext.CommandTimeout = 60;
+                DataLoadOptions loadOptions = new DataLoadOptions();
+                loadOptions.LoadWith<ProductStock>(p1 => p1.Product);
+                loadOptions.LoadWith<Product>(d1 => d1.Category);
+                loadOptions.LoadWith<ProductStock>(p1 => p1.Shop);
+                loadOptions.LoadWith<ProductStock>(p1 => p1.Size);
+                loadOptions.LoadWith<Product>(d1 => d1.Unit);
+                loadOptions.LoadWith<PurchaseProduct>(p => p.Purchase);
+                loadOptions.LoadWith<Purchase>(p2 => p2.Supplier);
+                dataContext.LoadOptions = loadOptions;
         
-        var list = from p1 in dataContext.ProductStocks
-                   join d1 in dataContext.Products on p1.ProductId equals d1.ProductId
-                   join c1 in dataContext.Categories on d1.CategoryId equals c1.CategoryId
-                   join s1 in dataContext.PurchaseProducts on p1.ProductStockId equals s1.ProductStockId
-                   join u1 in dataContext.Purchases on s1.PurchaseId equals u1.PurchaseId
-                   //join s2 in dataContext.Shops on p1.ShopId equals s2.ShopId
-                   where (model.ProductId == p1.ProductId || model.ProductId == 0)
-                   && (model.ShopId == p1.ShopId || model.ShopId == null)
-                   && (model.SupplierId == u1.SupplierId || model.SupplierId == null)
-                   && (model.CategoryId == c1.CategoryId || model.CategoryId == null)
-                   && (model.MinAmount <= p1.MRP || model.MinAmount == null)
-                   && (model.MaxAmount >= p1.MRP || model.MaxAmount == null)
-                   orderby p1.StockCode
-                   select new
-                   {
-                       p1.Product.ProductName,
-                       p1.ProductId,
-                       p1.ProductStockId,
-                       p1.StockCode,
-                       p1.SellingPrice,
-                       p1.CostPrice,
-                       p1.MRP,
-                       p1.Quantity,
-                       //TotalPurchaseQuantity = (from pp in dataContext.PurchaseProducts 
-                       //                       where pp.ProductStockId == p1.ProductStockId 
-                       //                       select pp.Quantity).Sum(),
-                       p1.Product.UnitId,
-                       p1.Product.Unit.UnitName,
-                       p1.SizeId,
-                       p1.Size.SizeName,
-                       p1.Product.CategoryId,
-                       p1.Product.Category.CategoryName,
-                       p1.Product.Category.ItemType,
-                       p1.Product.DesignNo,
-                       p1.Product.DiscountPercentage,
-                       p1.Product.HSNCode,
-                       p1.Product.CompanyName,
-                       p1.ShopId,
-                       p1.Shop.ShopName,
-                   };
+                var list = from p1 in dataContext.ProductStocks
+                           join d1 in dataContext.Products on p1.ProductId equals d1.ProductId
+                           join c1 in dataContext.Categories on d1.CategoryId equals c1.CategoryId
+                           join s1 in dataContext.PurchaseProducts on p1.ProductStockId equals s1.ProductStockId
+                           join u1 in dataContext.Purchases on s1.PurchaseId equals u1.PurchaseId
+                           //join s2 in dataContext.Shops on p1.ShopId equals s2.ShopId
+                           where (model.ProductId == p1.ProductId || model.ProductId == 0)
+                           && (model.ShopId == p1.ShopId || model.ShopId == null)
+                           && (model.SupplierId == u1.SupplierId || model.SupplierId == null)
+                           && (model.CategoryId == c1.CategoryId || model.CategoryId == null)
+                           && (model.MinAmount <= p1.MRP || model.MinAmount == null)
+                           && (model.MaxAmount >= p1.MRP || model.MaxAmount == null)
+                           orderby p1.StockCode
+                           select new
+                           {
+                               p1.Product.ProductName,
+                               p1.ProductId,
+                               p1.ProductStockId,
+                               p1.StockCode,
+                               p1.SellingPrice,
+                               p1.CostPrice,
+                               p1.MRP,
+                               p1.Quantity,
+                               //TotalPurchaseQuantity = (from pp in dataContext.PurchaseProducts 
+                               //                       where pp.ProductStockId == p1.ProductStockId 
+                               //                       select pp.Quantity).Sum(),
+                               p1.Product.UnitId,
+                               p1.Product.Unit.UnitName,
+                               p1.SizeId,
+                               p1.Size.SizeName,
+                               p1.Product.CategoryId,
+                               p1.Product.Category.CategoryName,
+                               p1.Product.Category.ItemType,
+                               p1.Product.DesignNo,
+                               p1.Product.DiscountPercentage,
+                               p1.Product.HSNCode,
+                               p1.Product.CompanyName,
+                               p1.ShopId,
+                               p1.Shop.ShopName,
+                           };
         
-        ResponseMessage.OnlyProductStockList = list.Distinct().ToList();
-        ResponseMessage.Message = ConstantData.SuccessMessage;
-    }
-    catch (Exception ex)
-    {
-        ResponseMessage.Message = ex.Message;
-    }
-    return ResponseMessage;
-}
+                ResponseMessage.OnlyProductStockList = list.Distinct().ToList();
+                ResponseMessage.Message = ConstantData.SuccessMessage;
+            }
+            catch (Exception ex)
+            {
+                ResponseMessage.Message = ex.Message;
+            }
+            return ResponseMessage;
+        }
 
 
         public class FilterSupplierProductDetails
@@ -1069,6 +1069,87 @@ public ExpandoObject OnlyProductStockList(FilterProductStockModel model)
             catch (Exception ex)
             {
                 ResponseMessage.Message = $"Error: {ex.Message}";
+            }
+            return ResponseMessage;
+        }
+
+        public class UpdateStockMrpDiscountModel
+        {
+            public int ProductStockId { get; set; }
+            public int ProductId { get; set; }
+            public decimal MRP { get; set; }
+            public decimal DiscountPercentage { get; set; }
+            public int UpdatedBy { get; set; }
+        }
+
+        [HttpPost]
+        [Route("UpdateProductStockMrpDiscount")]
+        public ExpandoObject UpdateProductStockMrpDiscount(UpdateStockMrpDiscountModel model)
+        {
+            dynamic ResponseMessage = new ExpandoObject();
+            try
+            {
+                if (model == null || model.ProductStockId <= 0)
+                {
+                    ResponseMessage.Message = "Invalid product stock details.";
+                    return ResponseMessage;
+                }
+
+                if (model.MRP < 0)
+                {
+                    ResponseMessage.Message = "MRP cannot be negative.";
+                    return ResponseMessage;
+                }
+
+                if (model.DiscountPercentage < 0 || model.DiscountPercentage > 100)
+                {
+                    ResponseMessage.Message = "Discount percentage must be between 0 and 100.";
+                    return ResponseMessage;
+                }
+
+                using (ShimlaDressDataContext dataContext = new ShimlaDressDataContext())
+                {
+                    var productStock = dataContext.ProductStocks.FirstOrDefault(x => x.ProductStockId == model.ProductStockId);
+                    if (productStock == null)
+                    {
+                        ResponseMessage.Message = "Product stock record not found.";
+                        return ResponseMessage;
+                    }
+
+                    var product = dataContext.Products.FirstOrDefault(x => x.ProductId == productStock.ProductId);
+                    if (product == null)
+                    {
+                        ResponseMessage.Message = "Product record not found.";
+                        return ResponseMessage;
+                    }
+
+                    DateTime now = DateTime.Now;
+
+                    // Keep SellingPrice aligned with MRP so barcode printing and billing reflect the edited MRP.
+                    productStock.MRP = model.MRP;
+                    productStock.SellingPrice = model.MRP;
+                    productStock.UpdatedDate = now;
+                    if (model.UpdatedBy > 0)
+                        productStock.UpdatedBy = model.UpdatedBy;
+
+                    product.DiscountPercentage = model.DiscountPercentage;
+                    product.UpdatedDate = now;
+                    if (model.UpdatedBy > 0)
+                        product.UpdatedBy = model.UpdatedBy;
+
+                    dataContext.SubmitChanges();
+
+                    ResponseMessage.ProductStockId = productStock.ProductStockId;
+                    ResponseMessage.ProductId = product.ProductId;
+                    ResponseMessage.MRP = productStock.MRP;
+                    ResponseMessage.SellingPrice = productStock.SellingPrice;
+                    ResponseMessage.DiscountPercentage = product.DiscountPercentage;
+                    ResponseMessage.Message = ConstantData.SuccessMessage;
+                }
+            }
+            catch (Exception ex)
+            {
+                ResponseMessage.Message = ex.Message;
             }
             return ResponseMessage;
         }
