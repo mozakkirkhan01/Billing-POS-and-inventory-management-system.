@@ -489,33 +489,43 @@ namespace ShivTextile.Controllers.api
                 var employees = dataContext.Employees.ToList();
 
                 // Step 4: Construct the result list
-                var list = sells.Select(d1 => new
+                var list = sells.Select(d1 =>
                 {
-                    d1.SellId,
-                    d1.InvoiceDate,
-                    d1.DuesAmount,
-                    d1.InvoiceNo,
-                    d1.CustomerName,
-                    d1.MobileNo,
-                    d1.DiscountAmount,
-                    d1.TotalAmount,
-                    d1.TaxableAmount,
-                    d1.CGSTAmount,
-                    d1.SGSTAmount,
-                    d1.IGSTAmount,
-                    NetAmount = Math.Round((d1.NetAmount), MidpointRounding.AwayFromZero),
-                    d1.RoundOff,
-                    d1.GrandTotal,
-                    d1.SellStatus,
-                    CreatedName = employees.FirstOrDefault(x => x.EmployeeId == d1.CreatedBy)?.EmployeeName,
-                    SellsName = employees.FirstOrDefault(x => x.EmployeeId == d1.EmployeeId)?.EmployeeName,
-                    OldSellId = returnProductsBySellId.FirstOrDefault(rp => rp.SellId == d1.SellId)?.SellId ?? 0,
-                    NewSellId = returnProductsByNewSellId.FirstOrDefault(rp => rp.NewSellId == d1.SellId)?.NewSellId ?? 0,
-                    StatusName = returnProductsBySellId.Any(rp => rp.SellId == d1.SellId)
-                        ? "Return"
-                        : returnProductsByNewSellId.Any(rp => rp.NewSellId == d1.SellId)
-                            ? "New"
-                            : "Normal"
+                    var returnAmtForNew = returnProductsByNewSellId
+                        .Where(rp => rp.NewSellId == d1.SellId)
+                        .Sum(rp => (decimal?)rp.GrossAmount) ?? 0m;
+                    var oldSellId = returnProductsBySellId.FirstOrDefault(rp => rp.SellId == d1.SellId)?.SellId ?? 0;
+                    var newSellId = returnProductsByNewSellId.FirstOrDefault(rp => rp.NewSellId == d1.SellId)?.NewSellId ?? 0;
+
+                    return new
+                    {
+                        d1.SellId,
+                        d1.InvoiceDate,
+                        d1.DuesAmount,
+                        d1.InvoiceNo,
+                        d1.CustomerName,
+                        d1.MobileNo,
+                        d1.DiscountAmount,
+                        d1.TotalAmount,
+                        d1.TaxableAmount,
+                        d1.CGSTAmount,
+                        d1.SGSTAmount,
+                        d1.IGSTAmount,
+                        NetAmount = Math.Round((d1.NetAmount), MidpointRounding.AwayFromZero),
+                        d1.RoundOff,
+                        d1.GrandTotal,
+                        NetPayableAmount = Math.Round(d1.GrandTotal - returnAmtForNew, 2),
+                        d1.SellStatus,
+                        CreatedName = employees.FirstOrDefault(x => x.EmployeeId == d1.CreatedBy)?.EmployeeName,
+                        SellsName = employees.FirstOrDefault(x => x.EmployeeId == d1.EmployeeId)?.EmployeeName,
+                        OldSellId = oldSellId,
+                        NewSellId = newSellId,
+                        StatusName = oldSellId == d1.SellId
+                            ? "Return"
+                            : newSellId == d1.SellId
+                                ? "New"
+                                : "Normal"
+                    };
                 }).OrderByDescending(d1 => d1.SellId).ToList();
 
                 if (!string.IsNullOrWhiteSpace(model.Status))
