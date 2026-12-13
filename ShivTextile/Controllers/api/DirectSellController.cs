@@ -431,33 +431,104 @@ namespace ShivTextile.Controllers.api
             try
             {
                 ShimlaDressDataContext dataContext = new ShimlaDressDataContext();
-                var list = from d1 in dataContext.DirectSells
-                           where (model.DirectSellId == d1.DirectSellId || model.DirectSellId == 0)
-                           && (model.FromDate <= d1.InvoiceDate.Date || model.FromDate == null)
-                           && (model.ToDate >= d1.InvoiceDate.Date || model.ToDate == null)
-                           && (model.ShopId == dataContext.Employees.First(e => e.EmployeeId == d1.CreatedBy).ShopId || model.ShopId == null)
-                           orderby d1.DirectSellId descending
-                           select new
-                           {
-                               d1.DirectSellId,
-                               d1.InvoiceDate,
-                               d1.InvoiceNo,
-                               d1.CustomerName,
-                               d1.MobileNo,
-                               d1.DiscountAmount,
-                               d1.TotalAmount,
-                               d1.TaxableAmount,
-                               d1.CGSTAmount,
-                               d1.SGSTAmount,
-                               d1.IGSTAmount,
-                               d1.NetAmount,
-                               d1.RoundOff,
-                               d1.GrandTotal,
-                               d1.SellStatus,
-                               d1.DuesAmount,
-                           };
+                var list = (from d1 in dataContext.DirectSells
+                            where (model.DirectSellId == d1.DirectSellId || model.DirectSellId == 0)
+                            && (model.FromDate <= d1.InvoiceDate.Date || model.FromDate == null)
+                            && (model.ToDate >= d1.InvoiceDate.Date || model.ToDate == null)
+                            && (model.ShopId == dataContext.Employees.First(e => e.EmployeeId == d1.CreatedBy).ShopId || model.ShopId == null)
+                            orderby d1.DirectSellId descending
+                            select new
+                            {
+                                d1.DirectSellId,
+                                d1.InvoiceDate,
+                                d1.InvoiceNo,
+                                d1.CustomerName,
+                                d1.MobileNo,
+                                d1.DiscountAmount,
+                                d1.TotalAmount,
+                                d1.TaxableAmount,
+                                d1.CGSTAmount,
+                                d1.SGSTAmount,
+                                d1.IGSTAmount,
+                                d1.NetAmount,
+                                d1.RoundOff,
+                                d1.GrandTotal,
+                                d1.SellStatus,
+                                d1.DuesAmount,
+                            }).ToList();
 
-                ResponseMessage.DirectSellList = list.ToList();
+                IEnumerable<List<T>> SplitList<T>(List<T> items, int size = 1000)
+                {
+                    for (int i = 0; i < items.Count; i += size)
+                        yield return items.GetRange(i, Math.Min(size, items.Count - i));
+                }
+
+                var directSellIds = list.Select(x => x.DirectSellId).Distinct().ToList();
+                var oldSellIds = new HashSet<int>();
+                var newReturnTotals = new Dictionary<int, decimal>();
+
+                foreach (var batch in SplitList(directSellIds))
+                {
+                    var batchOldIds = dataContext.ReturnDirectSells
+                        .Where(rp => batch.Contains(rp.DirectSellId))
+                        .Select(rp => rp.DirectSellId)
+                        .Distinct()
+                        .ToList();
+                    foreach (var id in batchOldIds)
+                        oldSellIds.Add(id);
+                }
+
+                foreach (var batch in SplitList(directSellIds))
+                {
+                    var batchNewTotals = dataContext.ReturnDirectSells
+                        .Where(rp => rp.NewDirectSellId.HasValue && batch.Contains(rp.NewDirectSellId.Value))
+                        .GroupBy(rp => rp.NewDirectSellId.Value)
+                        .Select(g => new { DirectSellId = g.Key, ReturnTotal = g.Sum(x => x.GrossAmount) })
+                        .ToList();
+                    foreach (var item in batchNewTotals)
+                    {
+                        decimal existing;
+                        newReturnTotals[item.DirectSellId] = (newReturnTotals.TryGetValue(item.DirectSellId, out existing) ? existing : 0m) + item.ReturnTotal;
+                    }
+                }
+
+                var result = list.Select(d1 =>
+                {
+                    decimal returnAmtForNew;
+                    bool hasNewReturn = newReturnTotals.TryGetValue(d1.DirectSellId, out returnAmtForNew);
+                    bool isOldReturn = oldSellIds.Contains(d1.DirectSellId);
+                    int oldSellId = isOldReturn ? d1.DirectSellId : 0;
+                    int newSellId = hasNewReturn ? d1.DirectSellId : 0;
+                    string statusName = isOldReturn ? "Return" : (hasNewReturn ? "New" : "Normal");
+                    decimal netPayable = Math.Round(d1.GrandTotal - (hasNewReturn ? returnAmtForNew : 0m), 2);
+
+                    return new
+                    {
+                        d1.DirectSellId,
+                        d1.InvoiceDate,
+                        d1.InvoiceNo,
+                        d1.CustomerName,
+                        d1.MobileNo,
+                        d1.DiscountAmount,
+                        d1.TotalAmount,
+                        d1.TaxableAmount,
+                        d1.CGSTAmount,
+                        d1.SGSTAmount,
+                        d1.IGSTAmount,
+                        d1.NetAmount,
+                        d1.RoundOff,
+                        d1.GrandTotal,
+                        d1.SellStatus,
+                        d1.DuesAmount,
+                        OldDirectSellId = oldSellId,
+                        NewDirectSellId = newSellId,
+                        StatusName = statusName,
+                        ReturnAmount = hasNewReturn ? Math.Round(returnAmtForNew, 2) : 0m,
+                        NetPayableAmount = netPayable,
+                    };
+                }).ToList();
+
+                ResponseMessage.DirectSellList = result;
                 ResponseMessage.Message = ConstantData.SuccessMessage;
             }
             catch (Exception ex)
